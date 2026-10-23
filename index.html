@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-scene="dawn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#c8402f" />
+  <meta name="description" content="市井烟火·百味人间 —— 一条老街，半城记忆。以清晨菜市场与深夜烧烤摊为线索，记录普通人的韧性，也追问快时代里老街作为精神原乡的意义。" />
+  <meta name="keywords" content="市井烟火,百味人间,老街,菜市场,夜市,烧烤,零杯,网页设计" />
+  <meta name="author" content="零杯参赛作品" />
+  <title>市井烟火 · 百味人间 | 一条老街，半城记忆</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%AE%3C/text%3E%3C/svg%3E" />
+  <link rel="preload" href="css/style.css" as="style" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 顶部滚动进度 -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- 加载幕布 -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__steam">
+      <span></span><span></span><span></span>
+    </div>
+    <p class="loader__text">正在升起第一缕炊烟…</p>
+  </div>
+
+  <!-- 顶部导航 -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#top" aria-label="回到顶部">
+      <span class="nav__brand-mark">&lt;/市井&gt;</span>
+      <span class="nav__brand-text">百味人间</span>
+    </a>
+
+    <nav class="nav__menu" id="navMenu" aria-label="主导航">
+      <a class="nav__link" href="#street">老街</a>
+      <a class="nav__link" href="#timeline">时辰</a>
+      <a class="nav__link" href="#night">夜摊</a>
+      <a class="nav__link" href="#data">烟火志</a>
+      <a class="nav__link nav__link--archive" href="archive.html">档案 <span aria-hidden="true">↗</span></a>
+    </nav>
+
+    <div class="nav__tools">
+      <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" title="开启市井微声">
+        <span class="sound-toggle__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M4 9.5v5h3.6L12 18V6L7.6 9.5H4Z"/><path class="sound-toggle__wave" d="M15.2 8.6a4.8 4.8 0 0 1 0 6.8M18 6a8.6 8.6 0 0 1 0 12"/></svg>
+        </span>
+        <span class="sound-toggle__label" id="soundToggleLabel">声音</span>
+      </button>
+      <button class="scene-toggle" id="sceneToggle" type="button" aria-pressed="false" title="切换 清晨 / 深夜">
+        <span class="scene-toggle__icon" aria-hidden="true">
+          <span class="scene-toggle__sun"></span>
+          <span class="scene-toggle__moon"></span>
+        </span>
+        <span class="scene-toggle__label" id="sceneToggleLabel">入夜</span>
+      </button>
+      <span class="nav__clock" id="shichen" title="十二时辰">
+        <span class="nav__clock-hour" id="clockTime">--:--</span>
+        <span class="nav__clock-shichen" id="shichenName">--</span>
+      </span>
+      <button class="nav__burger" id="navBurger" type="button" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===== 长街 ===== -->
+    <section class="lane" id="street" aria-label="一条不断向前的老街">
+      <div class="lane__sceneWrap" id="laneSceneWrap">
+        <div class="lane__scene" id="laneScene" role="group" aria-label="老街长卷：向左滑过巷口、早市、老铺与巷尾"></div>
+
+        <div class="lane__overlay">
+          <div class="lane__titlecard">
+            <span class="lane__titlecard-kicker">一条老街 · 半城记忆</span>
+            <h1 class="lane__titlecard-title"><span>市井烟火</span><em>百味人间</em></h1>
+            <span class="lane__titlecard-rule" aria-hidden="true"></span>
+            <p class="lane__titlecard-sub">慢走 · 慢慢读</p>
+            <a class="lane__titlecard-link" href="#timeline">看看老街的一天 <span aria-hidden="true">↓</span></a>
+          </div>
+          <span class="lane__stamp" aria-hidden="true">市井<br>烟火</span>
+          <div class="lane__doodle" aria-hidden="true">慢慢生活</div>
+          <span class="lane__tape lane__tape--title" aria-hidden="true"></span>
+          <span class="lane__tape lane__tape--stamp" aria-hidden="true"></span>
+        </div>
+
+        <div class="lane__notes">
+          <div class="lane__note lane__note--intro" id="laneIntro">
+            <span class="lane__note-index">壹 · 序</span>
+            <h2 class="lane__note-title">一条老街</h2>
+            <p class="lane__note-text">青石板被几代人的鞋底磨出了包浆，屋檐下的旧灯笼在风里摇晃了三百九十八年。</p>
+          </div>
+
+          <div class="lane__note lane__note--morning">
+            <span class="lane__note-index">贰 · 晨市</span>
+            <h3 class="lane__note-title">刚出笼的热气</h3>
+            <p class="lane__note-text">天亮之前，菜市场已经是一天里最热闹的地方。点开两侧的铺子，看看摊主给街坊留的那句话。</p>
+          </div>
+
+          <div class="lane__note lane__note--a">
+            <span class="lane__note-index">叁 · 摊贩</span>
+            <h3 class="lane__note-title">路中间的那些脸</h3>
+            <p class="lane__note-text">他们守着手艺，也学着扫码，是这条街的骨头和血。红圈里的人，都能停下来聊两句。</p>
+          </div>
+
+          <div class="lane__note lane__note--b">
+            <span class="lane__note-index">肆 · 百味</span>
+            <h3 class="lane__note-title">推开一扇门，尝一口人间</h3>
+            <p class="lane__note-text">酸甜苦辣，最后都熬进了一碗汤里。铺子里再往里走一步，就是一道吃食的来历。</p>
+          </div>
+
+          <div class="lane__note lane__note--end" id="laneEnd">
+            <span class="lane__note-index">长街未尽</span>
+            <p class="lane__note-title">街还在往前长，日子也还在往前过。</p>
+            <a class="lane__note-link" href="#timeline">往下走 · 看看老街的一天 <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+
+        <div class="lane__bar">
+          <p class="lane__hint" id="laneHint">滚轮 / 拖拽 / 底部卷轴 · 红圈处可以点开</p>
+          <div class="lane__rail">
+            <span class="lane__rail-leaf" aria-hidden="true">枫</span>
+            <input class="lane__rail-input" id="laneRange" type="range" min="0" max="1000" value="0" step="1" aria-label="长卷进度">
+            <span class="lane__rail-line" aria-hidden="true"><i id="laneHudFill"></i></span>
+          </div>
+          <span class="lane__hud-count" id="laneHudCount" aria-hidden="true">01 / 12</span>
+        </div>
+      </div>
+
+      <div class="lane__track" id="laneTrack">
+        <section class="lane__chapter" id="intro" style="--at:.04" aria-label="序 · 一条老街"></section>
+        <section class="lane__chapter" id="morning" style="--at:.34" aria-label="晨市"></section>
+        <section class="lane__chapter" id="vendors" style="--at:.62" aria-label="摊贩故事"></section>
+        <section class="lane__chapter" id="flavors" style="--at:.86" aria-label="百味图鉴"></section>
+      </div>
+    </section>
+
+    <!-- ===== 时辰 ===== -->
+    <section class="section timeline" id="timeline">
+      <div class="section__head">
+        <span class="section__index reveal">伍</span>
+        <h2 class="section__title reveal">时辰 · 老街的一天</h2>
+        <p class="section__lead reveal">从卯时到亥时，同一条街换了好几副面孔。拖动下面的时间轴，看看此刻的老街在做什么；也想想一个人怎样在这里，从踮脚够柜台，走到端着搪瓷缸看人来人往。</p>
+      </div>
+
+      <div class="timeline__viewer reveal">
+        <div class="timeline__copy">
+          <div class="timeline__meta">
+            <span class="timeline__shichen" id="tlShichen">卯时</span>
+            <span class="timeline__hour" id="tlHour">05:00 — 07:00</span>
+          </div>
+          <h3 class="timeline__title" id="tlTitle">早点铺的第一笼包子</h3>
+          <p class="timeline__desc" id="tlDesc">蒸笼一层层摞起来，白汽顺着笼盖往上冒。赶早的人拎着包子，再打一碗热豆浆，蹲在门口就吃。</p>
+        </div>
+        <figure class="timeline__media">
+          <div class="timeline__imgs" id="tlImgs"></div>
+          <div class="timeline__steam" id="tlSteam" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <figcaption class="timeline__caption">
+            <span class="timeline__caption-shichen" id="tlCapShichen">卯时</span>
+            <span class="timeline__caption-hour" id="tlCapHour">05:00 — 07:00</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="scent-rail" id="scentRail" aria-label="此刻街上的味道">
+        <p class="scent-rail__hint">此刻的味道</p>
+        <div class="scent-sets" id="scentSets"></div>
+      </div>
+
+      <div class="timeline__track reveal">
+        <div class="timeline__rail" aria-hidden="true"><span class="timeline__rail-fill" id="tlFill"></span></div>
+        <input class="timeline__range" id="tlRange" type="range" min="0" max="7" step="1" value="0"
+               aria-label="拖动查看不同时辰的老街" />
+        <div class="timeline__ticks" id="tlTicks"></div>
+      </div>
+
+      <p class="timeline__echo reveal" id="tlEcho" aria-live="polite">6 岁的清晨与 60 岁的清晨，在这里重叠。</p>
+      <p class="timeline__hint" id="tlSceneHint" aria-live="polite">拖到酉时之后，老街会替你点灯；拖回卯时，天光会重新亮起。</p>
+    </section>
+
+    <!-- ===== 夜摊 ===== -->
+    <section class="section night" id="night">
+      <div class="night__fireworks" id="nightFireworks" aria-hidden="true"></div>
+      <div class="section__head">
+        <span class="section__index reveal">陆</span>
+        <h2 class="section__title reveal">夜摊 · 炭火映红的脸</h2>
+        <p class="section__lead reveal">深夜的烧烤摊前，酒杯碰在一起，都是生活的声音。今晚抽到的不是一串宵夜，是老板写给你的深夜处方。让炭火替你把这一天，慢慢烤软。</p>
+      </div>
+
+      <div class="night__order reveal">
+        <div class="night__plate">
+          <div class="night__media">
+            <img class="night__img" id="orderImg" src="assets/images/night-1.jpg" alt="炭火烤羊肉串" loading="lazy" decoding="async" />
+          </div>
+          <div class="night__text">
+            <span class="night__rx">今夜处方</span>
+            <span class="seal seal--rx" aria-hidden="true">忌孤单 · 宜微醺</span>
+            <p class="night__plate-name" id="orderName">炭火已备好，等你点单</p>
+            <p class="night__plate-desc" id="orderDesc">点一下按钮，老板把今晚的处方递给你。</p>
+            <div class="night__detail" id="orderDetail" hidden>
+              <p><span>症状</span><b id="orderSymptom"></b></p>
+              <p><span>宜</span><b id="orderYi"></b></p>
+              <p><span>忌</span><b id="orderJi"></b></p>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn--solid btn--lg" id="orderBtn" type="button">给我上一串</button>
+      </div>
+    </section>
+
+    <!-- ===== 烟火志 / 数据 ===== -->
+    <section class="section data" id="data">
+      <div class="section__head">
+        <span class="section__index reveal">柒</span>
+        <h2 class="section__title reveal">烟火志 · 用数字记住这条街</h2>
+        <p class="section__lead reveal">数字是冷的，但每一个数字背后，都站着一个把日子过热的人。它们是一条老街仍在呼吸的证据，也是一代人的时间刻度。</p>
+      </div>
+
+      <div class="data__grid">
+        <div class="data__item reveal">
+          <span class="data__num"><span class="counter" data-target="398">0</span></span>
+          <span class="data__label">年风雨未改</span>
+          <span class="data__sub">见证过十代人的童年与白头</span>
+        </div>
+        <div class="data__item reveal">
+          <span class="data__num"><span class="counter" data-target="126">0</span></span>
+          <span class="data__label">盏清晨五点亮起的灯</span>
+          <span class="data__sub">撑起 126 个家庭的屋檐</span>
+        </div>
+        <div class="data__item reveal">
+          <span class="data__num"><span class="counter" data-target="48">0</span></span>
+          <span class="data__label">种地道小吃</span>
+          <span class="data__sub">喂饱过无数个加班后的深夜</span>
+        </div>
+        <div class="data__item reveal">
+          <span class="data__num"><span class="counter" data-target="3400" data-suffix="+">0</span></span>
+          <span class="data__label">位常住街坊</span>
+          <span class="data__sub">把异乡慢慢过成了故乡</span>
+        </div>
+        <div class="data__item reveal">
+          <span class="data__num"><span class="counter" data-target="15000" data-suffix="+">0</span></span>
+          <span class="data__label">次日均来往脚步</span>
+          <span class="data__sub">每天在这条街上重逢</span>
+        </div>
+        <div class="data__item reveal">
+          <span class="data__num"><span class="counter" data-target="1024" data-memory-base="1024">0</span></span>
+          <span class="data__label">次不曾说出口的“多谢”</span>
+          <span class="data__sub">藏在抹零的账单与多抓的一把葱花里</span>
+        </div>
+      </div>
+
+      <div class="data__life reveal" data-sniff-region="chronicle">
+        <div class="data__life-head">
+          <span class="data__life-kicker">一个人的老街编年史</span>
+          <h3 class="data__life-title">一条街与一个人的一生</h3>
+          <p class="data__life-lead">老街没变，是一代代人在老街里长大了、变老了。这才是“一条老街，半城记忆”的真正含义。</p>
+        </div>
+        <ol class="life-track">
+          <li class="life-step">
+            <span class="life-age">6 岁</span>
+            <h4>踮起脚尖</h4>
+            <p>刚够着早点铺的木台面，手里攥着被汗水濡湿的两枚硬币。</p>
+          </li>
+          <li class="life-step">
+            <span class="life-age">18 岁</span>
+            <h4>行李箱滚轮</h4>
+            <p>碾过清晨湿漉漉的青石板，去往远方的大学，回头看了一眼巷口的蒸汽。</p>
+          </li>
+          <li class="life-step">
+            <span class="life-age">28 岁</span>
+            <h4>深夜塑料凳</h4>
+            <p>脱下疲惫的外套，在烟熏火燎的夜摊前，和老友碰响了酒杯。</p>
+          </li>
+          <li class="life-step">
+            <span class="life-age">60 岁</span>
+            <h4>搪瓷茶缸</h4>
+            <p>自己也成了那个在卯时排队打豆浆、坐在屋檐下看人来人往的老人。</p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="data__bar reveal">
+        <p class="data__bar-title">一天里的烟火，怎样聚拢又散去</p>
+        <div class="bar">
+          <div class="bar__row"><span>清晨买菜</span><i style="--w:82%"></i><b>82%</b></div>
+          <div class="bar__row"><span>午后闲逛</span><i style="--w:36%"></i><b>36%</b></div>
+          <div class="bar__row"><span>傍晚回家</span><i style="--w:64%"></i><b>64%</b></div>
+          <div class="bar__row"><span>深夜撸串</span><i style="--w:91%"></i><b>91%</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 尾声 ===== -->
+    <section class="section outro" id="outro">
+      <div class="outro__inner reveal">
+        <h2 class="outro__title">烟火不会熄</h2>
+        <p class="outro__text">
+          城市会一直往前，老街会在某个清晨变得安静。但只要还有人愿意为一笼包子早起、为一串烤肉熬夜，
+          这份市井里的温度，就会一直传下去。这条不知名的老街或许是虚构的，但你记忆里一定有一条真实的街——
+          可能是儿时外婆家楼下的菜市场，也可能是大学校门口陪你熬过无数夜晚的小吃街。
+        </p>
+
+        <div class="memory-wall" id="memoryWall" data-sniff-region="memory">
+          <div class="memory-wall__intro">
+            <span class="memory-wall__kicker">人间烟火留声墙</span>
+            <h3 class="memory-wall__title">留下一盏灯</h3>
+            <p class="memory-wall__lead">哪一口热气，曾温暖过疲惫的你？写下一句话，让它替你在老街的夜里亮着。</p>
+          </div>
+
+          <form class="memory-form" id="memoryForm" novalidate>
+            <label class="memory-form__label" for="memoryInput">你的烟火记忆</label>
+            <div class="memory-form__field">
+              <textarea id="memoryInput" name="memory" rows="2" maxlength="48"
+                        placeholder="大一熬夜写代码后，校门口那碗热腾腾的牛肉面" spellcheck="false"></textarea>
+              <span class="memory-form__count" id="memoryCountText">0 / 48</span>
+            </div>
+            <div class="memory-tags" aria-label="试试这些记忆">
+              <button class="memory-tag" type="button" data-memory-fill="大一熬夜写代码后，校门口那碗热腾腾的牛肉面">校门口的牛肉面</button>
+              <button class="memory-tag" type="button" data-memory-fill="外婆家楼下的菜市场，总有留给我的一把青菜">外婆家楼下的菜场</button>
+              <button class="memory-tag" type="button" data-memory-fill="加班到深夜，路边摊那碗刚出锅的炒粉">深夜的一碗炒粉</button>
+              <button class="memory-tag" type="button" data-memory-fill="和好朋友碰杯到很晚的大排档">碰过杯的大排档</button>
+            </div>
+            <div class="memory-form__foot">
+              <p class="memory-form__hint" id="memoryHint" aria-live="polite">墙上还亮着几盏老街坊留下的灯。不必署名，写下就好。</p>
+              <button class="btn btn--solid" type="submit">点亮一盏街灯</button>
+            </div>
+          </form>
+
+          <div class="memory-wall__bar">
+            <h3>今夜，已经亮起 <b id="memoryCount">0</b> 盏你留下的灯</h3>
+            <span class="memory-wall__total">连同老街原有的 1024 盏，共 <b id="memoryTotal">1024</b> 盏</span>
+          </div>
+          <ul class="memory-lights" id="memoryLights" aria-live="polite" hidden></ul>
+          <p class="memory-wall__empty" id="memoryEmpty">墙上还空着，等你留下第一盏灯。</p>
+        </div>
+
+        <div class="outro__actions">
+          <a class="btn btn--solid btn--lg" href="#top">回到街口，再看一遍</a>
+          <a class="outro__archive" href="archive.html">翻阅老街档案 <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <span class="footer__mark">&lt;/市井&gt;</span>
+        <p>市井烟火 · 百味人间</p>
+      </div>
+      <nav class="footer__nav" aria-label="页脚导航">
+        <a href="#street">老街</a>
+        <a href="#timeline">时辰</a>
+        <a href="#night">夜摊</a>
+        <a href="#data">烟火志</a>
+        <a href="#memoryWall">留声墙</a>
+        <a href="archive.html">老街档案 ↗</a>
+      </nav>
+    </div>
+    <p class="footer__meta">武汉大学 “零杯” 网页设计大赛参赛作品 · 本页全部内容为创作虚构 · 使用原生 HTML / CSS / JavaScript 构建</p>
+    <p class="footer__meta footer__meta--dim">© 2026 一条老街 · 半城记忆</p>
+  </footer>
+
+  <!-- 图片/内容灯箱 -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="详情">
+    <button class="lightbox__close" id="lightboxClose" type="button" aria-label="关闭">×</button>
+    <div class="lightbox__panel" id="lightboxPanel"></div>
+  </div>
+
+  <!-- 嗅探秤小工具 -->
+  <div class="sniff" id="sniff" role="button" tabindex="0" aria-expanded="false" aria-controls="sniffHelp"
+       aria-label="嗅探秤：点击查看用法，拖到任意板块上称一称人情的分量" title="拖动我去称人情">
+    <svg class="sniff__scale" viewBox="0 0 64 84" aria-hidden="true">
+      <circle cx="32" cy="8" r="4.6" fill="none" stroke="#8a6338" stroke-width="2.4"/>
+      <path d="M32 12.6v5.2" stroke="#8a6338" stroke-width="2.4" stroke-linecap="round"/>
+      <rect x="17" y="18" width="30" height="36" rx="9" fill="#d9b06a" stroke="#7a5428" stroke-width="2"/>
+      <rect x="20.5" y="21.5" width="23" height="29" rx="6.5" fill="#f3e4c4" stroke="#b98a4e" stroke-width="1"/>
+      <g class="sniff__needle" id="sniffNeedle">
+        <line x1="32" y1="39" x2="32" y2="27" stroke="#9e2b1e" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <circle cx="32" cy="39" r="2" fill="#7a5428"/>
+      <path d="M32 54v7" stroke="#7a5428" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M22 61h20l-3 9H25Z" fill="#c99a54" stroke="#7a5428" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M32 62v6" stroke="#7a5428" stroke-width="1.4"/>
+    </svg>
+    <span class="sniff__label">嗅探秤</span>
+  </div>
+
+  <div class="sniff-card sniff-help" id="sniffHelp" role="dialog" aria-label="嗅探秤用法" aria-hidden="true">
+    <button class="sniff-card__close" id="sniffHelpClose" type="button" aria-label="关闭用法说明">×</button>
+    <p class="sniff-card__kicker">怎么用</p>
+    <ol class="sniff-help__steps">
+      <li>按住左侧中间的弹簧秤，拖到任意板块的任意位置。</li>
+      <li>松手，指针会摆向这个板块对应的人情分量。</li>
+      <li>卡片里会告诉你：是什么味道、这份人情有多重、像一句什么话。</li>
+    </ol>
+    <p class="sniff-help__tip">它称的不是气味，是露水、老茧、叹息和笑声。晨市清鲜，摊贩最沉，深夜的炭火里装着成年人的一天。</p>
+  </div>
+
+  <div class="sniff-card" id="sniffCard" role="status" aria-live="polite" aria-hidden="true">
+    <button class="sniff-card__close" id="sniffClose" type="button" aria-label="关闭嗅探结果">×</button>
+    <p class="sniff-card__kicker">嗅探结果 · 人情的份量</p>
+    <p class="sniff-card__reading">味道：<b id="sniffName">—</b><span class="sniff-card__sep">｜</span>人情重量：<b id="sniffWeight">0.0</b> <span class="sniff-card__max" id="sniffMax">/ 1.0</span></p>
+    <div class="sniff-card__meter"><i id="sniffMeter"></i></div>
+    <p class="sniff-card__note" id="sniffNote"></p>
+  </div>
+
+  <!-- 回到顶部 -->
+  <button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/click-fireworks.js" defer></script>
+</body>
+</html>
