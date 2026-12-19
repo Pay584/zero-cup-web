@@ -23,33 +23,6 @@
   /* ---------------------------------------------------------
      1. Data
   --------------------------------------------------------- */
-  var STALLS = [
-    { name: '刘婶青菜摊', time: '05:30 — 10:00', price: '2 元 / 把', accent: '#5a7d4f', mark: '鲜', badge: '今晨现摘',
-      quote: '“今早的青菜还带着露水，没打药。看你一个人住，拿两根小葱回去，晚上煮面搁里头。”',
-      desc: '天不亮就去城郊拉菜，三轮车在青石板上颠得叮当响。摊子不大，青菜、小葱、水萝卜码得齐齐整整，老主顾来了不用开口，她就知道你要哪一把。' },
-    { name: '老陈水产', time: '05:00 — 09:30', price: '时价', accent: '#3f6f8a', mark: '海', badge: '刚上岸',
-      quote: '“秤杆子挑了一辈子，挑的是良心。多给你的那二两不算什么，是街坊邻里的交情。”',
-      desc: '泡沫箱里养着凌晨刚到的活鱼，增氧泵咕嘟咕嘟响了一早上。老陈不爱多说话，杀鱼、去鳞、装袋，手上利落，秤杆子也从不打马虎眼。' },
-    { name: '张记早点铺', time: '05:30 — 09:00', price: '8 元 / 笼', accent: '#c88a2e', mark: '早', badge: '现蒸现卖',
-      quote: '“刚下夜班吧？笼屉最底下那笼给你留着呢。趁热吃，吃饱了回去睡个好觉。”',
-      desc: '一口大蒸笼从四点半烧到九点，白汽把半条街都熏暖了。张记只卖三样：包子、花卷、豆浆，街坊吃了二十年也没吃腻。' },
-    { name: '王姐咸鱼档', time: '06:00 — 11:00', price: '15 元 / 斤', accent: '#4f7d78', mark: '咸', badge: '老手艺',
-      quote: '“腌鱼跟过日子一样，盐多了苦，盐少了坏。半辈子就学着把这一把盐，撒得刚刚好。”',
-      desc: '屋檐下挂着一排风干的咸鱼，咸香混着巷子里的潮气。王姐守着这口老坛子，谁家想腌个菜、配碗粥，来她这里准能找着对味的那一条。' },
-    { name: '西南调味铺', time: '06:30 — 12:00', price: '按两称', accent: '#c8402f', mark: '辣', badge: '现磨现卖',
-      quote: '“辣子不骗人，心里有火就多放一勺。辣得掉眼泪也没人笑你，擦擦汗，明天还得接着过。”',
-      desc: '石臼从早响到晚，辣椒、花椒、八角按老方子配。铺子门口常排着队，有人买一勺辣子，也有人只是来闻一闻这口霸道的香。' },
-    { name: '李叔牛肉面', time: '06:00 — 13:00', price: '12 元 / 碗', accent: '#a4552a', mark: '面', badge: '熬足六小时',
-      quote: '“面要趁热吃，人要是累了就多坐会儿。汤不够言语一声，叔给你续，不收钱。”',
-      desc: '牛骨汤在灶上熬了六个钟头，汤色清亮，面上卧着几片厚牛肉。李叔记得每个熟客的口味，多辣、少葱、要不要香菜，从不用问。' },
-    { name: '赵家山货', time: '07:00 — 12:00', price: '5 元 / 袋', accent: '#7a7d3f', mark: '山', badge: '自家后山',
-      quote: '“后山的菜长得不好看，有虫眼，可没打过药。日子也一样，不体面不要紧，踏实就行。”',
-      desc: '后山采来的笋干、菌子、野核桃，用粗布袋一袋袋码在门口。品相不算好看，可赵家从不掺假，老街人都知道。' },
-    { name: '豆腐坊', time: '04:30 — 08:30', price: '3 元 / 块', accent: '#a8905f', mark: '豆', badge: '天不亮就起',
-      quote: '“豆腐嫩，碰不得，得轻拿轻放。日子也是，急不得，一急就碎了。”',
-      desc: '四点半磨豆子，五点出第一板豆腐。石磨慢，豆浆香，豆腐嫩得用刀背托着走。来晚了，就只剩一勺豆腐脑。' }
-  ];
-
   var TIMES = [
     { shichen: '卯时', hour: '05:00 — 07:00', title: '早点铺的第一笼包子',
       desc: '蒸笼一层层摞起来，白汽顺着笼盖往上冒。赶早的人拎着包子，再打一碗热豆浆，蹲在门口就吃。',
@@ -75,60 +48,6 @@
     { shichen: '亥时', hour: '21:00 — 23:00', title: '越夜越有人情味',
       desc: '啤酒开了瓶，话就多了。白天的委屈、家里的琐事、小小的得意，都在这口烟火里说给认识或不认识的人听。',
       img: 'assets/images/time-8.jpg', alt: '深夜街头爆炒的摊主与围坐的食客' }
-  ];
-
-  var VENDORS = [
-    { name: '刘婶', trade: '卖菜 · 二十三年', cry: '青菜露水鲜，两元一把！',
-      quote: '“这条街上的孩子，我看着长大的没有一百也有八十个了。”',
-      story: '墙上的收款码换了好几茬，抽屉里却总备着一沓五毛、一块。遇到耳背不会扫码的老人，她还是掀开铁皮盒找零；遇到忘带手机的学生，摆摆手：“下次路过再给。”',
-      avatar: { bg: '#e4eddf', skin: '#f2c9a0', hair: '#2f2119', shirt: '#5a7d4f', style: 'scarf', hat: '#c8402f' } },
-    { name: '老周', trade: '修鞋 · 四十年', cry: '修鞋补锅，配钥匙——',
-      quote: '“鞋底磨穿了还能补，人心散了就难喽。”',
-      story: '儿女在 CBD 上班，接他去住过半个月，他又偷偷跑回来。“我走了，这半条街谁给老太太配钥匙、给小孩改校服裤脚？被人需要着，这把老骨头才不算生锈。”',
-      avatar: { bg: '#efe6d6', skin: '#e9bd94', hair: '#4a3a2c', shirt: '#6b5442', style: 'cap', hat: '#5b4a3a', hat2: '#443528', glasses: true, beard: 'stubble' } },
-    { name: '李叔', trade: '牛肉面 · 十八年', cry: '牛肉面，热乎的！',
-      quote: '“谁来吃面我都认得，不用问，多放辣少放葱我记着呢。”',
-      story: '外面铺子涨了三轮价，他的豆浆还是两块。“都是看着长大的孩子，和端着搪瓷缸的老人。涨一块钱发不了财，倒会断了街坊几十年的念想。”',
-      avatar: { bg: '#f4e7d2', skin: '#e8b98c', hair: '#33241b', shirt: '#efe6d6', style: 'chef', beard: 'mustache' } },
-    { name: '王姐', trade: '咸鱼铺 · 十五年', cry: '老咸鱼，腌得正香！',
-      quote: '“腌了半辈子鱼，手上有味儿，可我闻着踏实。”',
-      story: '咸鱼铺的账本里还夹着泛黄的粮票。有人劝她改卖网红零食，她摇头：“老味道不多了，总得有人替这条街守着。”',
-      avatar: { bg: '#e2eeea', skin: '#f1c49c', hair: '#3a2a20', shirt: '#4f7d78', style: 'bun', earrings: true } },
-    { name: '老陈', trade: '水产 · 三十年', cry: '刚上岸的活鱼！',
-      quote: '“天不亮就出门，风里雨里，图的就是个实在。”',
-      story: '凌晨四点去码头，回来时裤脚还是湿的。收款码贴在泡沫箱上，旁边压着一杆用了三十年的秤。“秤可以旧，心不能偏。”',
-      avatar: { bg: '#e3ebf1', skin: '#d9a877', hair: '#4a3a2c', shirt: '#3f6f8a', style: 'bucket', hat: '#6b5e49', hat2: '#7d6e55', beard: 'full' } },
-    { name: '张奶奶', trade: '针线 · 半辈子', cry: '改裤脚，补衣服——',
-      quote: '“孩子们的衣服破了别急着扔，拿来我给你缝，还能穿。”',
-      story: '缝纫机踩了半辈子，改裤脚只收三块。年轻人要把破洞牛仔裤扔了，她拦住：“东西旧了不丢人，缝一缝，还能陪你走一段。”',
-      avatar: { bg: '#eee7f0', skin: '#ecc3a2', hair: '#b9b0a5', shirt: '#7d6a8a', style: 'graybun', glasses: true } }
-  ];
-
-  var FLAVORS = [
-    { emoji: '🥟', name: '鲜肉小笼', taste: '鲜 · 咸', lifeTitle: '鲜 · 破晓的孤勇', tone: ['#e9b46a', '#a34a2c'], img: 'assets/images/flavor-1.jpg',
-      tag: '清晨限定', desc: '皮薄馅大，咬开一口汤。张记的老规矩：出笼三分钟必须端上桌。',
-      life: '咬开薄皮涌出的第一口滚烫肉汤，是凌晨五点早起讨生活的人，在寒风里给自己发的头彩。只要胃里是暖的，日子就还有盼头。' },
-    { emoji: '🍜', name: '红烧牛肉面', taste: '香 · 辣', lifeTitle: '咸 · 异乡的落脚处', tone: ['#d98b3a', '#7a2f18'], img: 'assets/images/flavor-2.jpg',
-      tag: '三十七年老汤', desc: '牛骨大火烧开转小火，六个钟头的耐心，换来一碗清亮见底的汤。',
-      life: '一勺熬了六小时的老卤，接住了无数拖着行李箱初来乍到的年轻人。咸味最重，是因为里面融进了奔波的汗水，也稳住了漂泊的心。' },
-    { emoji: '🌶️', name: '现磨辣椒面', taste: '辛 · 烈', lifeTitle: '辣 · 成年人的掩护', tone: ['#e94b2b', '#8c1c10'], img: 'assets/images/flavor-3.jpg',
-      tag: '香得很霸道', desc: '西南调味铺的石臼从早响到晚，隔了夜的香气就跑掉了。',
-      life: '热油浇下“刺啦”炸开的辛香，给所有不便言说的委屈找好了借口。哪怕吃得眼眶通红、泪流满面，也可以体面地笑着说一句：“老板，你家今天的辣子真够劲。”' },
-    { emoji: '🍢', name: '炭火烤串', taste: '焦 · 香', lifeTitle: '焦 · 白昼与黑夜的和解', tone: ['#b5651d', '#3a1a0a'], img: 'assets/images/flavor-4.jpg',
-      tag: '深夜的安慰', desc: '铁签翻飞，刷一层酱撒一把孜然，烟一起，一天就卸下了。',
-      life: '油脂滴在果木炭上腾起的青烟，把白天的工牌、西装和拘谨一寸寸烤化。到了炭火前，众生平等。' },
-    { emoji: '🍡', name: '手工糯米糍', taste: '甜 · 软', lifeTitle: '甜 · 岁月留的一点偏爱', tone: ['#f0d29b', '#c99a53'], img: 'assets/images/flavor-5.jpg',
-      tag: '老街的甜', desc: '蒸熟的糯米捶打上千次，裹上黄豆粉，甜得不腻人。',
-      life: '滚满黄豆粉与白糖的软糯，是阿婆留给放学忘带钥匙小孩的零嘴，也是生活苦涩底色上最温柔的缓冲。' },
-    { emoji: '🥣', name: '石磨豆腐脑', taste: '嫩 · 滑', lifeTitle: '淡 · 甜咸皆宜的包容', tone: ['#efe6cf', '#b8a06a'], img: 'assets/images/flavor-6.jpg',
-      tag: '咸党甜党都爱', desc: '一勺下去颤巍巍的，白的像云。加葱花还是加糖，看你是哪一派。',
-      life: '加糖是少年的欢喜，淋卤是半生的笃定。一条街能活近四百年，靠的从来不是整齐划一，而是容得下南来北往的口味，装得下快慢不一的人生。' },
-    { emoji: '🫖', name: '盖碗茶', taste: '醇 · 回甘', lifeTitle: '苦回甘 · 慢下来的半生', tone: ['#c79a4e', '#6b4a1e'], img: 'assets/images/flavor-7.jpg',
-      tag: '檐下午后', desc: '三块钱坐一下午，茶续了又续，闲话也说了又一段。',
-      life: '初入口是微苦，咽下去舌根却泛起清甜。就像檐下晒太阳的老人，年轻时趟过风浪，如今把几十年的悲喜都泡成了茶汤里的从容。' },
-    { emoji: '🍢', name: '深夜关东煮', taste: '鲜 · 暖', lifeTitle: '暖 · 末班车后的收容所', tone: ['#d98a4a', '#8a3b1c'], img: 'assets/images/flavor-8.jpg',
-      tag: '冬天的守候', desc: '一口大锅咕嘟着，萝卜、豆腐、鱼丸，越煮越入味。',
-      life: '烧烤摊散场后，只有巷尾的小推车还亮着灯。深夜两点独归的人捧着热汤喝下一口，寒夜就往后退了一步。' }
   ];
 
   var ORDERS = [
@@ -203,16 +122,17 @@
   ];
 
   // scent clouds attached to the page sections that map to a time of day
+  // rail: true 只给需要额外展示味道标签的板块；其余板块只供嗅探秤读取
   var SECTION_SCENTS = [
-    { target: '#intro', label: '老街的味道', scents: [
+    { target: '#hero', label: '老街的味道', rail: false, scents: [
       { name: '豆香', weight: 0.40, color: '#bfa578', note: '温润，是石磨转开的第一缕' },
       { name: '青菜露水味', weight: 0.25, color: '#8fa98a', note: '清冽，从巷口的菜筐飘来' },
       { name: '炭烤香气', weight: 0.20, color: '#b9794a', note: '很淡，夜里的火已经先亮了' }
     ] },
-    { target: '#morning', label: '晨市的味道', scents: SCENTS[1] },
-    { target: '#vendors', label: '午后的味道', scents: SCENTS[4] },
-    { target: '#flavors', label: '午时的味道', scents: SCENTS[3] },
-    { target: '#night', label: '深夜的味道', scents: SCENTS[7] }
+    { target: '#timeline', label: '午时的味道', rail: false, scents: SCENTS[3] },
+    { target: '#data', label: '午后的味道', rail: false, scents: SCENTS[4] },
+    { target: '#outro', label: '夜里的味道', rail: false, scents: SCENTS[6] },
+    { target: '#night', label: '深夜的味道', rail: true, scents: SCENTS[7] }
   ];
   var SECTION_SCENT_INDEX = {};
   SECTION_SCENTS.forEach(function (cfg, k) { SECTION_SCENT_INDEX[cfg.target.slice(1)] = k; });
@@ -220,19 +140,13 @@
   // The scale weighs human warmth, not the strength of a smell.
   var HUMAN_READINGS = {
     hero: { weight: 0.66, note: '天还没亮，生计先醒了。这是城市醒来前，最轻也最重的一口热气。' },
-    intro: { weight: 0.68, note: '一条老街贴着地面生长，替这座奔跑的城市，接住每一个想慢下来的人。' },
-    morning: { weight: 0.75, note: '露水与面香混在一起，是整座城市苏醒时最踏实的份量。' },
     timeline: { weight: 0.82, note: '从卯时到亥时，指针走得不快，却把一天里的盼头都称了进去。' },
-    vendors: { weight: 0.95, note: '指针快压到底了——因为这里装满了半辈子的老茧、汗水和街坊间不设防的信任。' },
-    flavors: { weight: 0.88, note: '酸甜苦辣都熬进了汤里。一口下去，尝到的是别人不肯说出口的日子。' },
     night: { weight: 0.98, note: '炭火气里掺着成年人的叹息与欢笑，自然比白天的空气更重一些。' },
     data: { weight: 0.92, note: '数字是冷的，可每一个数字背后，都站着一个把日子过热的人。' },
     outro: { weight: 1.00, note: '满格。只要还有人惦记这一口热气，这条街就永远不会消失。' }
   };
 
   var REGION_READINGS = {
-    ledger: { weight: 0.97, name: '旧物与新手艺', color: '#b9794a',
-      note: '旧物没有退场，只是换了个样子继续被人需要。搪瓷缸、竹算盘和老面肥，都还在替奔波的人留一口热乎气。' },
     chronicle: { weight: 0.93, name: '一生的刻度', color: '#d9a441',
       note: '6 岁的硬币、18 岁的行李箱、28 岁的塑料凳、60 岁的搪瓷缸，都在同一条街上留下了重量。' },
     memory: { weight: 1.08, name: '人间留声', color: '#ff9a4a',
@@ -317,1518 +231,16 @@
     };
   }
 
-  /* ---------------------------------------------------------
-     4. 长街 · one continuous street, built in CSS 3D
-  --------------------------------------------------------- */
-  var STREET_PATH = 'assets/street/photos/';
 
-  var STALL_IMG = [
-    'assets/images/time-2.jpg',
-    'assets/street/photos/st-market-vendors.jpg',
-    'assets/images/flavor-1.jpg',
-    'assets/images/time-3.jpg',
-    'assets/images/flavor-3.jpg',
-    'assets/images/flavor-2.jpg',
-    'assets/street/photos/st-alley.jpg',
-    'assets/images/intro-1.jpg'
-  ];
-  var STALL_POS = ['center 55%', '12% 60%', 'center 35%', 'center 60%', 'center 42%', 'center 30%', '50% 80%', 'center 55%'];
-
-  var STALL_FLAVOR = [6, 7, 0, 3, 2, 1, 4, 5];
-
-  var FOOD_SHOPS = [
-    { name: '小笼汤包', flavor: 0, tone: 1,
-      quote: '“皮薄馅大，汤要烫嘴才算数。你一笼我一笼，日子就热乎起来了。”',
-      desc: '蒸汽从竹笼缝里挤出来，一掀盖，白胖的汤包卧在松针上。店里只有四张桌，来晚了就得端着碟子在门口吃。' },
-    { name: '老汤面馆', flavor: 1, tone: 3,
-      quote: '“汤是昨晚就开始熬的。人要是累了，就多坐一会儿。”',
-      desc: '门脸不大，灶台却占了半间屋。牛骨汤在锅里翻着小泡，案板上的面条码得整整齐齐，一碗下肚，寒气就退了。' },
-    { name: '辛香调料行', flavor: 2, tone: 0,
-      quote: '“辣子不骗人，心里有火就多放一勺。”',
-      desc: '麻袋敞着口，红辣椒堆成小山。石臼一响，半条街都打喷嚏。老板说，调料行做的就是良心买卖，掺不得假。' },
-    { name: '炭火小院', flavor: 3, tone: 4,
-      quote: '“火一起，白天的事就先放一放。”',
-      desc: '傍晚才支起的炭炉，几张小桌摆到巷子深处。肉串在火上滋滋冒油，路过的人闻着味儿，脚就挪不动了。' },
-    { name: '糯米甜担', flavor: 4, tone: 1,
-      quote: '“小孩忘带钥匙，就先来我这儿吃一口甜的。”',
-      desc: '蒸熟的糯米在石臼里捶得发亮，裹上黄豆粉和白糖，软糯得粘牙。阿婆的担子不大，却是放学路上最甜的一段。' },
-    { name: '石磨豆花', flavor: 5, tone: 2,
-      quote: '“甜的咸的都好，日子哪有那么多讲究。”',
-      desc: '石磨慢悠悠地转，豆香从门缝里飘出来。一勺豆花颤颤巍巍，淋上卤子或撒把白糖，各有各的踏实。' },
-    { name: '老茶馆', flavor: 6, tone: 1,
-      quote: '“茶续了又续，话也就说不完了。”',
-      desc: '几张竹椅，一壶盖碗茶，三块钱能坐一下午。茶客们不聊大事，只说谁家孩子回来了、哪条巷子又修了路。' },
-    { name: '巷尾煮物', flavor: 7, tone: 4,
-      quote: '“夜里冷，喝口热的再走。”',
-      desc: '巷子最深处的一口大锅，萝卜、豆腐、鱼丸在汤里咕嘟着。凌晨两点，摊主还给末班车回来的人留着一盏灯。' }
-  ];
-
-  function laneThumb(src) {
-    return 'assets/images/lane/' + src.split('/').pop();
-  }
-
-  var LANE_SHOP_PHOTOS = {
-    grocery: { src: 'assets/images/lane/shops/shop-grocery.jpg', pos: 'center 58%' },
-    wood: { src: 'assets/images/lane/shops/shop-wood.jpg', pos: 'center 62%' },
-    warm: { src: 'assets/images/lane/shops/shop-warm.jpg', pos: 'center 50%' },
-    olddoor: { src: 'assets/images/lane/shops/shop-olddoor.jpg', pos: 'center 46%' },
-    hotpot: { src: 'assets/images/lane/shops/shop-hotpot.jpg', pos: 'center 42%' },
-    lantern: { src: 'assets/images/lane/shops/shop-lantern.jpg', pos: 'center 56%' },
-    moongate: { src: 'assets/images/lane/shops/shop-moongate.jpg', pos: 'center 52%' },
-    white: { src: 'assets/images/lane/shops/shop-white.jpg', pos: 'center 48%' },
-    stonegate: { src: 'assets/images/lane/shops/shop-stonegate.jpg', pos: 'center 58%' }
-  };
-  var STALL_SHOP_PHOTO = ['grocery', 'wood', 'warm', 'olddoor', 'hotpot', 'lantern', 'wood', 'moongate'];
-  var FOOD_SHOP_PHOTO = ['warm', 'lantern', 'hotpot', 'olddoor', 'moongate', 'wood', 'stonegate', 'olddoor'];
-
-  var LANE_SHOPS = [];
-  STALLS.forEach(function (s, i) {
-    LANE_SHOPS.push({
-      id: 'stall-' + i, kind: 'stall', name: s.name, mark: s.mark,
-      meta: s.time + ' · ' + s.price, sub: s.badge, accent: s.accent,
-      img: laneThumb(STALL_IMG[i]), pos: STALL_POS[i], quote: s.quote, desc: s.desc,
-      flavor: STALL_FLAVOR[i], tone: i % 5
-    });
-  });
-  FOOD_SHOPS.forEach(function (s, i) {
-    var f = FLAVORS[s.flavor];
-    LANE_SHOPS.push({
-      id: 'food-' + i, kind: 'food', name: s.name, mark: f.emoji,
-      meta: f.taste + ' · ' + f.tag, sub: f.tag, accent: f.tone[1],
-      img: laneThumb(f.img), pos: 'center', quote: s.quote, desc: s.desc,
-      flavor: s.flavor, tone: s.tone
-    });
+  /* 弹层关闭：Esc 收起导航菜单 */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeMenu();
   });
 
-  LANE_SHOPS.forEach(function (shop, i) {
-    var key = i < STALLS.length ? STALL_SHOP_PHOTO[i] : FOOD_SHOP_PHOTO[i - STALLS.length];
-    var photo = LANE_SHOP_PHOTOS[key];
-    if (!photo) return;
-    shop.img = photo.src;
-    shop.pos = photo.pos;
-  });
-
-  var LANE_SHIRTS = ['#7b3a2c', '#3d5a63', '#6b6b3a', '#8a6a3a', '#5a4a63', '#4a6a5a', '#9a5a3a', '#3a4a63', '#8a3a30', '#5d5142'];
-  var LANE_PANTS = ['#2f2a24', '#3a3630', '#4a3a2c', '#2c3038'];
-  var LANE_SKINS = ['#e8b98c', '#d9a877', '#f1c49c', '#c99566'];
-  var LANE_HAIRS = ['#2f2119', '#3a2a20', '#4a3a2c', '#1f1712'];
-
-  function laneCfg(W, H) {
-    if (W <= 640) {
-      var mh = H * .42;
-      return {
-        wallX: W * .46, shopH: mh, shopW: W * .5, groundY: H * .35,
-        spacing: H * .7, persp: H * .82, start: H * .55, ry: 2.5,
-        people: 8, stalls: 4, trees: 0, strands: 3, maples: 10, personH: H * .075
-      };
-    }
-    if (W <= 1100) {
-      var th = H * .46;
-      return {
-        wallX: W * .36, shopH: th, shopW: th * .9, groundY: H * .38,
-        spacing: H * .75, persp: H * .9, start: H * .55, ry: 3,
-        people: 12, stalls: 7, trees: 0, strands: 4, maples: 14, personH: H * .11
-      };
-    }
-    var sh = Math.min(H * .5, W * .34);
-    return {
-      wallX: Math.min(W * .34, H * .6), shopH: sh, shopW: sh * .92,
-      groundY: H * .4, spacing: H * .78, persp: H * .94, start: H * .6, ry: 3.5,
-      people: 14, stalls: 8, trees: 0, strands: 4, maples: 18, personH: H * .135
-    };
-  }
-
-  function laneShopHTML(shop, idx, side, z, cfg) {
-    var x = (side === 'l' ? -1 : 1) * cfg.wallX;
-    var ry = (side === 'l' ? 1 : -1) * cfg.ry;
-    var y = cfg.groundY - cfg.shopH / 2;
-    return '<button class="lane-obj lane-shop" type="button" data-shop="' + idx + '" data-tone="' + shop.tone + '" data-z="' + z.toFixed(1) + '" ' +
-        'aria-label="' + shop.name + '，' + shop.meta + '。点击进店看看" ' +
-        'style="--x:' + x.toFixed(1) + 'px;--y:' + y.toFixed(1) + 'px;--z:' + z.toFixed(1) + 'px;--w:' + cfg.shopW.toFixed(1) + 'px;--h:' + cfg.shopH.toFixed(1) + 'px;--ry:' + ry + 'deg">' +
-        '<span class="lane-shop__body">' +
-          '<span class="lane-shop__roof" aria-hidden="true"></span>' +
-          '<span class="lane-shop__upper" aria-hidden="true"></span>' +
-          '<span class="lane-shop__sign"><b>' + shop.name + '</b><i>' + shop.mark + ' · ' + shop.sub + '</i></span>' +
-          '<span class="lane-shop__lantern" aria-hidden="true"></span>' +
-          '<span class="lane-shop__awning" aria-hidden="true"></span>' +
-          '<span class="lane-shop__front"><img src="' + shop.img + '" alt="" loading="lazy" decoding="async" style="object-position:' + shop.pos + '" /></span>' +
-          '<span class="lane-shop__door" aria-hidden="true"></span>' +
-          '<span class="lane-shop__step" aria-hidden="true"></span>' +
-          '<span class="lane-shop__tag" aria-hidden="true">进店看看 →</span>' +
-        '</span>' +
-      '</button>';
-  }
-
-  function lanePersonSVG(o) {
-    var hat = '';
-    if (o.hat === 'cap') {
-      hat = '<path d="M19 27c1-9 6-14 13-14s12 5 13 14Z" fill="' + o.hatColor + '"/>' +
-        '<path d="M16 27h32v4c-7 3-25 3-32 0Z" fill="' + o.hatColor2 + '"/>';
-    } else if (o.hat === 'straw') {
-      hat = '<path d="M7 28 32 7l25 21c-8 4-42 4-50 0Z" fill="#d9b06a"/>' +
-        '<path d="M32 7v21" stroke="#b78a4a" stroke-width="2" opacity=".65"/>';
-    } else if (o.hat === 'chef') {
-      hat = '<path d="M19 26c-4 0-6-3-6-6s3-6 6-5c1-4 4-7 8-7s7 3 8 7c3-1 6 2 6 5s-3 6-6 6Z" fill="#fff8ea"/>' +
-        '<rect x="21" y="24" width="20" height="4" rx="1.5" fill="#efe0c6"/>';
-    } else if (o.hat === 'scarf') {
-      hat = '<path d="M18 32c0-11 6-18 14-18s14 7 14 18c-3-6-8-9-14-9s-11 3-14 9Z" fill="' + o.hatColor + '"/>' +
-        '<path d="M45 30l9 7-4 8-8-8Z" fill="' + o.hatColor + '"/>';
-    } else if (o.hat === 'bun') {
-      hat = '<circle cx="32" cy="13" r="7" fill="' + o.hair + '"/>' +
-        '<path d="M20 30c0-9 5-15 12-15s12 6 12 15c-3-5-7-7-12-7s-9 2-12 7Z" fill="' + o.hair + '"/>';
-    } else if (o.hat === 'graybun') {
-      hat = '<circle cx="32" cy="12" r="7.5" fill="#cfc6b8"/>' +
-        '<path d="M20 30c0-9 5-15 12-15s12 6 12 15c-3-5-7-7-12-7s-9 2-12 7Z" fill="#cfc6b8"/>';
-    } else {
-      hat = '<path d="M20 30c0-9 5-15 12-15s12 6 12 15c-3-5-7-7-12-7s-9 2-12 7Z" fill="' + o.hair + '"/>';
-    }
-
-    var face = '<circle cx="28.5" cy="35" r="1.15" fill="#2b1a12"/><circle cx="35.5" cy="35" r="1.15" fill="#2b1a12"/>' +
-      '<path d="M29.5 40.5q2.5 1.8 5 0" fill="none" stroke="#8a4a3a" stroke-width="1.1" stroke-linecap="round"/>';
-    if (o.glasses) {
-      face += '<g fill="none" stroke="#3a2a20" stroke-width="1.1"><circle cx="28.5" cy="35" r="4"/><circle cx="35.5" cy="35" r="4"/><path d="M32.5 35h-1"/></g>';
-    }
-    if (o.earring) {
-      face += '<circle cx="21" cy="38" r="1.4" fill="#d9a441"/><circle cx="43" cy="38" r="1.4" fill="#d9a441"/>';
-    }
-
-    var apron = o.apron
-      ? '<path d="M24 57h16v37H24Z" fill="#efe6d6" opacity=".9"/><path d="M27 57l5 7 5-7" fill="none" stroke="#b9a888" stroke-width="1.2"/>'
-      : '';
-    var basket = o.basket
-      ? '<ellipse cx="49" cy="76" rx="8.5" ry="4" fill="#8a5a34" opacity=".95"/>' +
-        '<path d="M40.8 76c0-7.5 3.5-11 8.2-11s8.2 3.5 8.2 11" fill="none" stroke="#6b432a" stroke-width="2.4"/>' +
-        '<circle cx="46" cy="73" r="2" fill="#c8402f"/><circle cx="52" cy="72" r="1.7" fill="#7a8a4a"/>'
-      : '';
-
-    return '<svg viewBox="0 0 64 128" aria-hidden="true">' +
-      '<rect x="23" y="88" width="8" height="34" rx="3.5" fill="' + o.pants + '"/>' +
-      '<rect x="33" y="88" width="8" height="34" rx="3.5" fill="' + o.pants + '"/>' +
-      '<path d="M21 118h11v6H20c-2 0-2-3 1-6Z" fill="#241a13"/>' +
-      '<path d="M32 118h11v6H31c-2 0-2-3 1-6Z" fill="#241a13"/>' +
-      '<path d="M23 44c-5 2-8 8-9 15l-2 35h40l-2-35c-1-7-4-13-9-15Z" fill="' + o.shirt + '"/>' +
-      '<path d="M32 44h7c5 2 8 8 9 15l2 35H32Z" fill="#000" opacity=".13"/>' +
-      apron +
-      '<path d="M22 48c-4 7-6 16-6 27" fill="none" stroke="' + o.shirt + '" stroke-width="7" stroke-linecap="round"/>' +
-      '<path d="M42 48c4 7 6 16 6 27" fill="none" stroke="' + o.shirt + '" stroke-width="7" stroke-linecap="round"/>' +
-      basket +
-      '<circle cx="16" cy="77" r="3.2" fill="' + o.skin + '"/><circle cx="48" cy="77" r="3.2" fill="' + o.skin + '"/>' +
-      '<rect x="28" y="42" width="8" height="8" rx="3" fill="' + o.skin + '"/>' +
-      '<circle cx="21.5" cy="34" r="2.6" fill="' + o.skin + '"/><circle cx="42.5" cy="34" r="2.6" fill="' + o.skin + '"/>' +
-      '<circle cx="32" cy="34" r="11" fill="' + o.skin + '"/>' +
-      hat + face +
-      '</svg>';
-  }
-
-  function lanePersonHTML(o, box, cfg) {
-    var w = box.h * .5;
-    var y = cfg.groundY - box.h / 2;
-    return '<div class="lane-obj lane-person" aria-hidden="true" data-z="' + box.z.toFixed(1) + '" ' +
-        'style="--x:' + box.x.toFixed(1) + 'px;--y:' + y.toFixed(1) + 'px;--z:' + box.z.toFixed(1) + 'px;--w:' + w.toFixed(1) + 'px;--h:' + box.h.toFixed(1) + 'px;--delay:' + box.delay + '">' +
-        '<span class="lane-person__body">' + lanePersonSVG(o) + '</span>' +
-        '<span class="lane-person__shadow"></span>' +
-        (o.umbrella ? '<span class="lane-person__umbrella"></span>' : '') +
-      '</div>';
-  }
-
-  function laneVendorHTML(v, vi, x, z, cfg) {
-    var a = v.avatar || {};
-    var style = a.style;
-    var o = {
-      shirt: a.shirt || '#7b3a2c', pants: '#3a332b',
-      skin: a.skin || '#e8b98c', hair: a.hair || '#3a2a20',
-      hat: style === 'cap' ? 'cap' : style === 'chef' ? 'chef' : style === 'bucket' ? 'straw' : style === 'scarf' ? 'scarf' : style === 'graybun' ? 'graybun' : 'bun',
-      hatColor: a.hat || '#5b4a3a', hatColor2: a.hat2 || '#443528',
-      apron: style === 'scarf' || style === 'chef',
-      glasses: !!a.glasses,
-      earring: !!a.earrings,
-      basket: vi % 2 === 0
-    };
-    var h = cfg.personH * 1.16;
-    var w = h * .5;
-    var y = cfg.groundY - h / 2;
-    return '<button class="lane-obj lane-person lane-person--vendor" type="button" data-vendor="' + vi + '" data-z="' + z.toFixed(1) + '" ' +
-        'aria-label="' + v.name + '，' + v.trade + '。点击听他的故事" ' +
-        'style="--x:' + x.toFixed(1) + 'px;--y:' + y.toFixed(1) + 'px;--z:' + z.toFixed(1) + 'px;--w:' + w.toFixed(1) + 'px;--h:' + h.toFixed(1) + 'px;--delay:' + (vi * .3).toFixed(1) + 's">' +
-        '<span class="lane-person__body">' + lanePersonSVG(o) + '</span>' +
-        '<span class="lane-person__shadow" aria-hidden="true"></span>' +
-        '<span class="lane-person__name" aria-hidden="true">' + v.name + ' · ' + v.trade.split(' · ')[0] + '</span>' +
-      '</button>';
-  }
-
-  function laneStallHTML(side, z, cfg, k) {
-    var h = cfg.shopH * .52;
-    var w = h * .72;
-    var x = (side === 'l' ? -1 : 1) * cfg.wallX * .82;
-    var y = cfg.groundY - h / 2;
-    return '<div class="lane-obj lane-stall" aria-hidden="true" data-z="' + z.toFixed(1) + '" ' +
-        'style="--x:' + x.toFixed(1) + 'px;--y:' + y.toFixed(1) + 'px;--z:' + z.toFixed(1) + 'px;--w:' + w.toFixed(1) + 'px;--h:' + h.toFixed(1) + 'px">' +
-        '<span class="lane-stall__umbrella"></span>' +
-        '<span class="lane-stall__pole"></span>' +
-        '<span class="lane-stall__table"></span>' +
-        '<span class="lane-stall__steam" style="animation-delay:' + ((k % 4) * .5).toFixed(1) + 's"></span>' +
-      '</div>';
-  }
-
-  function laneTreeHTML(side, z, cfg, k) {
-    var h = cfg.shopH * (.92 + (k % 3) * .06);
-    var w = h * .64;
-    var x = (side === 'l' ? -1 : 1) * cfg.wallX * 1.1;
-    var y = cfg.groundY - h / 2;
-    var leafPalette = [
-      ['#cf7a3e', '#a84624', '#792c16'],
-      ['#c66a37', '#9c3b1f', '#6f2513'],
-      ['#d99049', '#b25428', '#822d17']
-    ];
-    var rnd = mulberry32(4200 + k * 131 + (side === 'l' ? 7 : 0));
-    var leaves = '';
-    for (var i = 0; i < 16; i++) {
-      var ang = rnd() * Math.PI * 2;
-      var rad = .3 + rnd() * .7;
-      var lx = 50 + Math.cos(ang) * rad * 38;
-      var ly = 36 + Math.sin(ang) * rad * 27;
-      var lw = 15 + rnd() * 19;
-      var lh = 12 + rnd() * 15;
-      var pal = leafPalette[i % 3];
-      leaves += '<i style="left:' + (lx - lw / 2).toFixed(1) + '%;top:' + (ly - lh / 2).toFixed(1) + '%;width:' + lw.toFixed(1) + '%;height:' + lh.toFixed(1) + '%;' +
-        '--leaf-1:' + pal[0] + ';--leaf-2:' + pal[1] + ';--leaf-3:' + pal[2] + '"></i>';
-    }
-    return '<div class="lane-obj lane-tree" aria-hidden="true" data-z="' + z.toFixed(1) + '" ' +
-        'style="--x:' + x.toFixed(1) + 'px;--y:' + y.toFixed(1) + 'px;--z:' + z.toFixed(1) + 'px;--w:' + w.toFixed(1) + 'px;--h:' + h.toFixed(1) + 'px">' +
-        '<span class="lane-tree__trunk"></span>' +
-        '<span class="lane-tree__canopy">' + leaves + '</span>' +
-      '</div>';
-  }
-
-  function laneMapleHTML(side, z, cfg, k) {
-    var h = cfg.shopH * (1.34 + (k % 3) * .14);
-    var w = h * .7;
-    var x = (side === 'l' ? -1 : 1) * cfg.wallX * (1.32 + (k % 3) * .16);
-    var y = cfg.groundY - h * .5;
-    var tex = ['maple-canopy', 'maple-canopy-2', 'maple-canopy-3'][k % 3];
-    var flip = (k % 4 > 1) ? -1 : 1;
-    return '<div class="lane-obj lane-maple" aria-hidden="true" data-z="' + z.toFixed(1) + '" ' +
-        'style="--x:' + x.toFixed(1) + 'px;--y:' + y.toFixed(1) + 'px;--z:' + z.toFixed(1) + 'px;--w:' + w.toFixed(1) + 'px;--h:' + h.toFixed(1) + 'px;--mh:' + ((k % 4) * 6 - 9) + 'deg;--mr:' + (((k % 3) - 1) * 2.6).toFixed(1) + 'deg;--mx:' + flip + ';--mtex:url(../assets/images/lane/maples/' + tex + '.png)">' +
-        '<span class="lane-maple__trunk"></span>' +
-        '<span class="lane-maple__canopy"></span>' +
-      '</div>';
-  }
-
-  function laneStrandHTML(z, cfg) {
-    var w = cfg.wallX * 1.9;
-    var h = cfg.shopH * .24;
-    var y = cfg.groundY - cfg.shopH - h * .4;
-    var sag = [.03, .1, .15, .17, .15, .1, .03];
-    var glns = '';
-    for (var i = 0; i < 7; i++) {
-      glns += '<i class="lane-gln" style="--gy:' + (sag[i] * h).toFixed(1) + 'px;--delay:' + (i * .18).toFixed(2) + 's"></i>';
-    }
-    return '<div class="lane-obj lane-strand" aria-hidden="true" data-z="' + z.toFixed(1) + '" ' +
-        'style="--x:0px;--y:' + y.toFixed(1) + 'px;--z:' + z.toFixed(1) + 'px;--w:' + w.toFixed(1) + 'px;--h:' + h.toFixed(1) + 'px">' +
-        '<span class="lane-strand__wire"><svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 2Q50 24 100 2" fill="none" stroke="rgba(58,34,18,.55)" stroke-width=".7"/></svg></span>' +
-        '<span class="lane-strand__lanterns">' + glns + '</span>' +
-      '</div>';
-  }
-
-  /* legacy 3D builder kept for reference; the page now uses the flat scene below */
-  function initLaneLegacy() {
-    var lane = $('#street');
-    var stage = $('#laneStage');
-    var world = $('#laneWorld');
-    if (!lane || !stage || !world) return;
-
-    var caps = $$('.lane__cap', lane);
-    var endBox = $('#laneEnd');
-    var intro = $('.lane__intro', lane);
-    var veil = $('.lane__veil', lane);
-    var fill = $('#laneHudFill');
-    var count = $('#laneHudCount');
-    var hint = $('#laneHint');
-    var cfg = null;
-    var travel = 0;
-    var shopEls = [];
-    var raf = 0;
-    var lastCam = -999;
-    var lastPass = -999;
-    var lastN = -1;
-    var lastFill = -1;
-    var scrollable = 1;
-    var laneTop = 0;
-
-    function markPassed(cam) {
-      for (var i = 0; i < shopEls.length; i++) {
-        var el = shopEls[i];
-        var z = Number(el.getAttribute('data-z')) + cam;
-        var passed = z > cfg.persp * .52;
-        if (el.classList.contains('is-passed') !== passed) el.classList.toggle('is-passed', passed);
-      }
-    }
-
-    function update() {
-      var p = (window.pageYOffset - laneTop) / scrollable;
-      p = p < 0 ? 0 : p > 1 ? 1 : p;
-      var cam = p * travel;
-      if (Math.abs(cam - lastCam) < .5) return;
-      lastCam = cam;
-
-      world.style.transform = 'translate3d(0,0,' + cam.toFixed(1) + 'px)';
-
-      var ps = p.toFixed(3);
-      if (intro) intro.style.setProperty('--p', ps);
-      if (endBox) endBox.style.setProperty('--p', ps);
-      if (veil) veil.style.setProperty('--p', ps);
-      if (hint) hint.style.setProperty('--p', ps);
-
-      if (Math.abs(cam - lastPass) > 12) { markPassed(cam); lastPass = cam; }
-
-      var fw = Math.round(p * 1000) / 10;
-      if (fill && fw !== lastFill) { fill.style.transform = 'scaleX(' + (p).toFixed(4) + ')'; lastFill = fw; }
-      if (count) {
-        var n = Math.max(1, Math.min(LANE_SHOPS.length, 1 + Math.floor(p * LANE_SHOPS.length)));
-        if (n !== lastN) {
-          count.textContent = (n < 10 ? '0' + n : n) + ' / ' + LANE_SHOPS.length;
-          lastN = n;
-        }
-      }
-      caps.forEach(function (el, i) {
-        var on = (i === 0 && p > .10 && p < .36) || (i === 1 && p > .42 && p < .64) || (i === 2 && p > .70 && p < .94);
-        el.classList.toggle('is-on', on);
-      });
-      if (endBox) endBox.classList.toggle('is-on', p > .9);
-      lane.classList.toggle('is-ended', p > .93);
-    }
-
-    function onScroll() {
-      if (raf) return;
-      raf = requestAnimationFrame(function () { raf = 0; update(); });
-    }
-
-    function buildWorld() {
-      var W = stage.clientWidth || 1200;
-      var H = stage.clientHeight || 800;
-      cfg = laneCfg(W, H);
-      lane.style.setProperty('--groundY', cfg.groundY.toFixed(1) + 'px');
-      lane.style.setProperty('--wallX', cfg.wallX.toFixed(1) + 'px');
-      lane.style.setProperty('--shopH', cfg.shopH.toFixed(1) + 'px');
-      lane.style.setProperty('--shopW', cfg.shopW.toFixed(1) + 'px');
-      lane.style.setProperty('--persp', cfg.persp.toFixed(1) + 'px');
-
-      travel = cfg.start + cfg.spacing * 7.5;
-      scrollable = Math.max(1, lane.offsetHeight - stage.offsetHeight);
-      laneTop = lane.getBoundingClientRect().top + window.pageYOffset;
-      lastCam = -999; lastPass = -999; lastN = -1;
-      var html = '';
-      var t, z;
-
-      for (t = 0; t < cfg.trees; t++) {
-        z = -(cfg.start * .82 + t * cfg.spacing * 1.08 + (t % 2) * 140);
-        html += laneTreeHTML(t % 2 ? 'r' : 'l', z, cfg, t);
-      }
-
-      for (t = 0; t < cfg.maples; t++) {
-        z = -(cfg.start * .18 + t * cfg.spacing * .46 + 120);
-        html += laneMapleHTML(t % 2 ? 'r' : 'l', z, cfg, Math.floor(t / 2));
-      }
-
-      var leftShops = [0, 1, 2, 3, 8, 9, 10, 11];
-      var rightShops = [4, 5, 6, 7, 12, 13, 14, 15];
-      leftShops.forEach(function (idx, k) {
-        html += laneShopHTML(LANE_SHOPS[idx], idx, 'l', -(cfg.start + k * cfg.spacing), cfg);
-      });
-      rightShops.forEach(function (idx, k) {
-        html += laneShopHTML(LANE_SHOPS[idx], idx, 'r', -(cfg.start + (k + .5) * cfg.spacing), cfg);
-      });
-
-      for (t = 0; t < cfg.stalls; t++) {
-        html += laneStallHTML(t % 2 ? 'r' : 'l', -(cfg.start + (t + .5) * cfg.spacing), cfg, t);
-      }
-
-      for (t = 0; t < cfg.strands; t++) {
-        html += laneStrandHTML(-(cfg.start * 1.05 + t * cfg.spacing * 1.28), cfg);
-      }
-
-      var spots = [
-        { vi: 0, side: 'l', k: 1.0 }, { vi: 1, side: 'r', k: 2.1 }, { vi: 2, side: 'l', k: 3.2 },
-        { vi: 3, side: 'r', k: 4.0 }, { vi: 4, side: 'l', k: 5.1 }, { vi: 5, side: 'r', k: 6.2 }
-      ];
-      spots.forEach(function (spot) {
-        var v = VENDORS[spot.vi];
-        if (!v) return;
-        var vx = (spot.side === 'l' ? -1 : 1) * cfg.wallX * .62;
-        html += laneVendorHTML(v, spot.vi, vx, -(cfg.start + spot.k * cfg.spacing + 120), cfg);
-      });
-
-      var rnd = mulberry32(20261022);
-      for (t = 0; t < cfg.people; t++) {
-        var side = rnd() > .5 ? 1 : -1;
-        var pz = -(cfg.start * .8 + t * (cfg.spacing * 7.4 / cfg.people) + rnd() * cfg.spacing * .4);
-        var px = side * (.1 + rnd() * .56) * cfg.wallX;
-        var person = {
-          shirt: LANE_SHIRTS[Math.floor(rnd() * LANE_SHIRTS.length)],
-          pants: LANE_PANTS[Math.floor(rnd() * LANE_PANTS.length)],
-          skin: LANE_SKINS[Math.floor(rnd() * LANE_SKINS.length)],
-          hair: LANE_HAIRS[Math.floor(rnd() * LANE_HAIRS.length)],
-          hat: rnd() < .2 ? 'straw' : rnd() < .2 ? 'cap' : rnd() < .26 ? 'bun' : 'none',
-          hatColor: '#4a4030', hatColor2: '#3a3226',
-          basket: rnd() < .18,
-          umbrella: rnd() < .17,
-          child: rnd() < .18
-        };
-        var ph = cfg.personH * (person.child ? .72 : 1) * (.92 + rnd() * .16);
-        html += lanePersonHTML(person, { x: px, z: pz, h: ph, delay: (rnd() * 3).toFixed(2) + 's' }, cfg);
-      }
-
-      world.innerHTML = html;
-      shopEls = $$('.lane-obj', world);
-      lastCam = -1;
-
-      $$('.lane-shop', world).forEach(function (el) {
-        el.addEventListener('click', function () {
-          openShop(LANE_SHOPS[Number(el.getAttribute('data-shop'))]);
-          playCue('wood');
-        });
-      });
-      $$('.lane-person--vendor', world).forEach(function (el) {
-        el.addEventListener('click', function () {
-          openVendor(VENDORS[Number(el.getAttribute('data-vendor'))]);
-          playCue('paper');
-        });
-      });
-
-      update();
-    }
-
-    var resizeTimer = 0;
-    function onResize() {
-      window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(buildWorld, 180);
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onResize);
-    buildWorld();
-    requestAnimationFrame(update);
-  }
-
-  /* ==========================================================
-     长街 · 平面插画版
-     一张与参考图同构的竖幅老街：朱红枫树夹道、两层木楼、
-     蓝灰石板路、摊棚与行人。页面往下滑，就是在这幅画里往下走。
-     ========================================================== */
-  var LSC_W = 1500, LSC_H = 2200, LSC_CX = 750;
-
-  function lscN(v) { return Math.round(v * 10) / 10; }
-
-  function lscScale(y) {
-    var t = Math.max(0, Math.min(1, y / 1800));
-    return 0.18 + 1.02 * Math.pow(t, 1.4);
-  }
-
-  function lscCX(y) {
-    return LSC_CX + Math.sin(y * 0.0019) * 42 + Math.sin(y * 0.0007 + 1.2) * 26;
-  }
-
-  function lscHalfW(y) {
-    var t = Math.max(0, Math.min(1, y / LSC_H));
-    return 44 + 470 * Math.pow(t, 1.28);
-  }
-
-  var LSC_TONES = [
-    { wall: '#d5b788', beam: '#6b4023', roof: '#4a4f52', tile: '#3a3f42', front: '#3a2312', door: '#5c3418', glow: '#f0b45a' },
-    { wall: '#cbaa79', beam: '#5d341c', roof: '#464b4f', tile: '#373c3f', front: '#33200f', door: '#533017', glow: '#e8a94e' },
-    { wall: '#ddc195', beam: '#734626', roof: '#50565a', tile: '#3d4245', front: '#3d2615', door: '#63391b', glow: '#f6c168' },
-    { wall: '#c2a06f', beam: '#573019', roof: '#42474b', tile: '#33383b', front: '#2e1c0d', door: '#4e2d15', glow: '#e7a447' }
-  ];
-
-  var LSC_CLOTH = ['#5b6b63', '#8a4a34', '#4a5568', '#7a6a52', '#a4563a', '#3f4a52', '#6b5a7a', '#8f6a44'];
-  var LSC_PANTS = ['#3a3730', '#4a3a2c', '#2f3238', '#5a4a3a'];
-  var LSC_SKIN = ['#e8b98c', '#d8a273', '#c98a5e'];
-  var LSC_HAIR = ['#2a1e16', '#3a2a20', '#4a3a2c'];
-
-  function lscMaple(cx, cy, r, seed, alpha) {
-    var rr = mulberry32(seed);
-    var cols = ['#7a150e', '#8f1c12', '#a5261a', '#b93320', '#c8402a'];
-    var op = alpha || 1;
-    var out = '<g class="lsc-maple"' + (op < 1 ? ' opacity="' + op + '"' : '') + '>';
-    for (var i = 0; i < 46; i++) {
-      var a = rr() * 6.2832;
-      var d = Math.sqrt(rr());
-      var px = cx + Math.cos(a) * d * r * 1.2;
-      var py = cy + Math.sin(a) * d * r * 0.68;
-      var pr = r * (0.1 + rr() * 0.09);
-      out += '<circle cx="' + lscN(px) + '" cy="' + lscN(py) + '" r="' + lscN(pr) + '" fill="' + cols[Math.floor(rr() * cols.length)] + '"/>';
-    }
-    for (var j = 0; j < 12; j++) {
-      var a2 = rr() * 6.2832;
-      var d2 = Math.sqrt(rr());
-      out += '<circle cx="' + lscN(cx + Math.cos(a2) * d2 * r * 1.3) + '" cy="' + lscN(cy + Math.sin(a2) * d2 * r * 0.7) +
-        '" r="' + lscN(r * (0.035 + rr() * 0.04)) + '" fill="#e07a3c" opacity=".6"/>';
-    }
-    return out + '</g>';
-  }
-
-  function lscWindow(x, y, w, h, tone) {
-    var out = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="#33200f"/>' +
-      '<rect x="' + (x + 4) + '" y="' + (y + 4) + '" width="' + (w - 8) + '" height="' + (h - 8) + '" fill="' + tone.glow + '" opacity=".55"/>' +
-      '<g stroke="#5c3a1f" stroke-width="2" opacity=".85">';
-    for (var gx = x + 14; gx < x + w - 6; gx += 15) out += '<path d="M' + gx + ' ' + (y + 4) + 'V' + (y + h - 4) + '"/>';
-    for (var gy = y + 14; gy < y + h - 6; gy += 16) out += '<path d="M' + (x + 4) + ' ' + gy + 'H' + (x + w - 4) + '"/>';
-    return out + '</g>';
-  }
-
-  function lscShop(side, y, s, idx) {
-    var shop = LANE_SHOPS[idx % LANE_SHOPS.length];
-    var edge = side === 'l' ? lscCX(y) - lscHalfW(y) : lscCX(y) + lscHalfW(y);
-    var dir = side === 'l' ? 1 : -1;
-    var tone = LSC_TONES[idx % LSC_TONES.length];
-    var rr = mulberry32(900 + idx * 37);
-    var body = '';
-
-    body += '<rect x="-238" y="-100" width="236" height="100" fill="' + tone.front + '"/>';
-    body += '<rect x="-232" y="-94" width="206" height="94" fill="#221207"/>';
-    body += '<rect x="-230" y="-92" width="200" height="74" fill="' + tone.glow + '" opacity=".12"/>';
-    body += '<rect x="-230" y="-46" width="148" height="9" fill="#6b3f22"/>';
-    body += '<rect x="-230" y="-37" width="148" height="27" fill="#3a2312"/>';
-    for (var gi = 0; gi < 10; gi++) {
-      body += '<circle cx="' + lscN(-220 + (gi % 5) * 27) + '" cy="' + (gi < 5 ? -58 : -50) + '" r="6.5" fill="' +
-        ['#d9772f', '#c8402f', '#e0b25a', '#8a9a4a', '#b45a2a'][gi % 5] + '" opacity=".92"/>';
-    }
-    body += '<rect x="-74" y="-94" width="50" height="94" fill="' + tone.door + '"/>';
-    body += '<rect x="-69" y="-88" width="40" height="82" fill="#2a170c"/>';
-    body += '<rect x="-65" y="-82" width="32" height="26" fill="' + tone.glow + '" opacity=".26"/>';
-    body += '<rect x="-16" y="-100" width="12" height="100" fill="' + tone.beam + '"/>';
-    body += '<rect x="-242" y="-102" width="14" height="102" fill="' + tone.beam + '"/>';
-
-    body += '<rect x="-246" y="-118" width="254" height="18" fill="' + (idx % 4 === 1 ? '#7d2a1a' : '#8f2f1e') + '"/>';
-    body += '<rect x="-242" y="-115" width="246" height="2" fill="#e0b25a" opacity=".75"/>';
-    body += '<rect x="-242" y="-101" width="246" height="2" fill="#4a1d10" opacity=".7"/>';
-    for (var di = 0; di < 5; di++) {
-      body += '<circle cx="' + (-30 - di * 34) + '" cy="-109" r="2.6" fill="#e0b25a" opacity=".55"/>';
-    }
-
-    body += '<rect x="-242" y="-192" width="248" height="76" fill="' + tone.wall + '"/>';
-    body += '<rect x="-242" y="-196" width="8" height="80" fill="' + tone.beam + '"/>';
-    body += '<rect x="-166" y="-194" width="7" height="78" fill="' + tone.beam + '"/>';
-    body += '<rect x="-2" y="-194" width="8" height="78" fill="' + tone.beam + '"/>';
-    body += '<rect x="-242" y="-146" width="248" height="6" fill="' + tone.beam + '"/>';
-    body += lscWindow(-232, -186, 62, 36, tone);
-    body += lscWindow(-154, -186, 62, 36, tone);
-    body += lscWindow(-70, -186, 62, 36, tone);
-    if (idx % 5 === 2) {
-      body += '<rect x="-238" y="-118" width="242" height="6" fill="#c8402f" opacity=".8"/>';
-      for (var bxi = -232; bxi < 0; bxi += 12) {
-        body += '<rect x="' + bxi + '" y="-114" width="4" height="12" fill="#8f2f1e"/>';
-      }
-    }
-
-    body += '<rect x="-262" y="-200" width="290" height="11" fill="#262b2d"/>';
-    body += '<path d="M-256 -228 L12 -212 L4 -199 L-262 -199 Z" fill="' + tone.roof + '"/>';
-    for (var tx = -248; tx <= 0; tx += 15) {
-      body += '<path d="M' + tx + ' -224 L' + (tx - 8) + ' -201" stroke="' + tone.tile + '" stroke-width="3.4"/>';
-    }
-    body += '<rect x="-260" y="-233" width="272" height="7" rx="3" fill="#464b4f"/>';
-    body += '<path d="M12 -212q14 -9 24 1l-4 7q-10 -8 -20 -1Z" fill="#33383b"/>';
-
-    body += '<path d="M-10 -118V-96" stroke="#3a2414" stroke-width="1.5" opacity=".5"/>';
-    body += '<circle cx="-10" cy="-88" r="21" fill="url(#lscGlow)" opacity=".5"/>';
-    body += '<circle cx="-10" cy="-88" r="8.5" fill="url(#lscLantern)"/>';
-    if (idx % 2 === 0) {
-      body += '<path d="M-120 -118V-96" stroke="#3a2414" stroke-width="1.5" opacity=".5"/>';
-      body += '<circle cx="-120" cy="-88" r="21" fill="url(#lscGlow)" opacity=".42"/>';
-      body += '<circle cx="-120" cy="-88" r="8.5" fill="url(#lscLantern)"/>';
-    }
-
-    if (idx % 3 === 1) {
-      body += '<rect x="-132" y="-112" width="18" height="74" fill="#a8291a"/>';
-      body += '<rect x="-130" y="-108" width="14" height="66" fill="none" stroke="#e0b25a" stroke-width="1.2" opacity=".7"/>';
-    }
-    body += '<rect x="-246" y="-4" width="258" height="7" fill="#3a281a"/>';
-    body += '<rect x="-252" y="3" width="268" height="7" fill="#2b1d12"/>';
-
-    var bh = 228 * s;
-    var yTop = Math.max(0, y - bh);
-    var dh = lscHalfW(y) - lscHalfW(yTop);
-    var shear = Math.atan2(-dir * dh, 228 * s) * 180 / Math.PI;
-    var tf = 'translate(' + lscN(edge) + ',' + lscN(y) + ') skewX(' + shear.toFixed(3) + ') scale(' + (dir * s).toFixed(4) + ',' + s.toFixed(4) + ')';
-    var label = '';
-    if (s > 0.4) {
-      var chars = shop.name.replace(/[·\s]/g, '').slice(0, 4).split('');
-      var lx = edge + dir * (-28) * s;
-      for (var ci = 0; ci < chars.length; ci++) {
-        label += '<text x="' + lscN(lx) + '" y="' + lscN(y + (-152 + ci * 21) * s) + '" font-size="' + lscN(15 * s) +
-          '" fill="#5e2112" text-anchor="middle" font-family="serif">' + chars[ci] + '</text>';
-      }
-    }
-
-    return {
-      body: '<g class="lane-scene__shop" data-shop="' + (idx % LANE_SHOPS.length) + '" role="button" aria-label="' + shop.name + '">' +
-        '<g transform="' + tf + '">' + body + '</g>' + label + '<title>' + shop.name + '</title></g>'
-    };
-  }
-
-  function lscUmbrella(cx, cy, r, red) {
-    var cols = red ? ['#b83a24', '#d05434'] : ['#d9853a', '#e8a054'];
-    var out = '<g class="lsc-umbrella">';
-    for (var i = 0; i < 8; i++) {
-      var a1 = Math.PI + i * Math.PI / 8;
-      var a2 = a1 + Math.PI / 8;
-      var x1 = cx + Math.cos(a1) * r, y1 = cy + Math.sin(a1) * r;
-      var x2 = cx + Math.cos(a2) * r, y2 = cy + Math.sin(a2) * r;
-      out += '<path d="M' + lscN(cx) + ' ' + lscN(cy) + 'L' + lscN(x1) + ' ' + lscN(y1) +
-        'A' + lscN(r) + ' ' + lscN(r) + ' 0 0 1 ' + lscN(x2) + ' ' + lscN(y2) + 'Z" fill="' + cols[i % 2] + '"/>';
-    }
-    out += '<path d="M' + lscN(cx - r) + ' ' + lscN(cy) + 'A' + lscN(r) + ' ' + lscN(r) + ' 0 0 1 ' + lscN(cx + r) + ' ' + lscN(cy) +
-      '" fill="none" stroke="#7a2a18" stroke-width="2" opacity=".45"/>';
-    out += '<circle cx="' + lscN(cx) + '" cy="' + lscN(cy - r * 0.94) + '" r="' + lscN(r * 0.07) + '" fill="#7a2a18"/>';
-    out += '<path d="M' + lscN(cx) + ' ' + lscN(cy) + 'V' + lscN(cy + r * 2) + '" stroke="#4a2a18" stroke-width="' + lscN(r * 0.07) + '"/>';
-    return out + '</g>';
-  }
-
-  function lscPerson(cx, baseY, k, opts) {
-    var o = opts || {};
-    var svg = lanePersonSVG({
-      shirt: o.shirt || LSC_CLOTH[0], pants: o.pants || LSC_PANTS[0],
-      skin: o.skin || LSC_SKIN[0], hair: o.hair || LSC_HAIR[0],
-      hat: o.hat || 'none', hatColor: '#4a3a2a', hatColor2: '#3a2c1e',
-      basket: !!o.basket, apron: !!o.apron, glasses: false, earring: false
-    });
-    svg = svg.replace('<svg ', '<svg width="64" height="128" ');
-    var shadow = '<ellipse cx="' + lscN(cx) + '" cy="' + lscN(baseY) + '" rx="' + lscN(24 * k) + '" ry="' + lscN(6 * k) + '" fill="#2a1a10" opacity=".22"/>';
-    return shadow + '<g transform="translate(' + lscN(cx) + ',' + lscN(baseY) + ') scale(' + k.toFixed(3) + ') translate(-32,-128)">' + svg + '</g>';
-  }
-
-  function lscStall(cx, baseY, s, seed, vendorIndex) {
-    var rr = mulberry32(seed);
-    var out = '';
-    out += lscUmbrella(cx, baseY - 168 * s, 84 * s, seed % 2 === 0);
-    if (vendorIndex !== null && vendorIndex !== undefined) {
-      var v = VENDORS[vendorIndex];
-      var a = (v && v.avatar) || {};
-      var style = a.style;
-      out += '<g class="lane-scene__vendor" data-vendor="' + vendorIndex + '" role="button" aria-label="' + (v ? v.name : '摊主') + '，点击听他的故事">' +
-        '<ellipse cx="' + lscN(cx) + '" cy="' + lscN(baseY) + '" rx="' + lscN(40 * s) + '" ry="' + lscN(10 * s) + '" fill="none" stroke="#b7402c" stroke-width="' + lscN(2.2 * s) + '" opacity=".5"/>' +
-        lscPerson(cx, baseY, 0.66 * s, {
-          shirt: a.shirt, skin: a.skin, hair: a.hair, apron: style === 'chef' || style === 'scarf',
-          hat: style === 'cap' ? 'cap' : style === 'chef' ? 'chef' : style === 'bucket' ? 'straw' : style === 'graybun' ? 'graybun' : 'bun'
-        }) +
-        (v ? '<title>' + v.name + ' · ' + v.trade + '</title>' : '') +
-      '</g>';
-    }
-    var w = 100 * s;
-    out += '<g class="lsc-stall">';
-    out += '<rect x="' + lscN(cx - w / 2) + '" y="' + lscN(baseY - 54 * s) + '" width="' + lscN(w) + '" height="' + lscN(28 * s) + '" fill="#7a4a28"/>';
-    out += '<rect x="' + lscN(cx - w / 2) + '" y="' + lscN(baseY - 60 * s) + '" width="' + lscN(w) + '" height="' + lscN(9 * s) + '" rx="2" fill="#5a3418"/>';
-    out += '<rect x="' + lscN(cx - w / 2 + 5 * s) + '" y="' + lscN(baseY - 26 * s) + '" width="' + lscN(7 * s) + '" height="' + lscN(26 * s) + '" fill="#4a2a16"/>';
-    out += '<rect x="' + lscN(cx + w / 2 - 12 * s) + '" y="' + lscN(baseY - 26 * s) + '" width="' + lscN(7 * s) + '" height="' + lscN(26 * s) + '" fill="#4a2a16"/>';
-    for (var i = 0; i < 7; i++) {
-      out += '<circle cx="' + lscN(cx - w / 2 + 11 * s + i * 13 * s) + '" cy="' + lscN(baseY - 64 * s) + '" r="' + lscN(5.5 * s) +
-        '" fill="' + (['#d9772f', '#c8402f', '#8a9a4a', '#e0b25a', '#b45a2a'][i % 5]) + '"/>';
-    }
-    out += '</g>';
-    return out;
-  }
-
-  function laneSceneSVG() {
-    var out = '<defs>' +
-      '<linearGradient id="lscSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e4c6"/><stop offset=".4" stop-color="#f0d6b0"/><stop offset="1" stop-color="#e8c79c"/></linearGradient>' +
-      '<linearGradient id="lscStone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93a9b8"/><stop offset=".55" stop-color="#7f98a9"/><stop offset="1" stop-color="#6a8496"/></linearGradient>' +
-      '<linearGradient id="lscSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ddbd" stop-opacity=".55"/><stop offset=".5" stop-color="#e6c79f" stop-opacity=".3"/><stop offset="1" stop-color="#c98a5a" stop-opacity=".28"/></linearGradient>' +
-      '<linearGradient id="lscFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ddbd" stop-opacity=".82"/><stop offset="1" stop-color="#f3ddbd" stop-opacity="0"/></linearGradient>' +
-      '<radialGradient id="lscLantern"><stop offset="0" stop-color="#ffd79a"/><stop offset=".55" stop-color="#d8481f"/><stop offset="1" stop-color="#8f1f10"/></radialGradient>' +
-      '<radialGradient id="lscGlow"><stop offset="0" stop-color="#ffc46e" stop-opacity=".85"/><stop offset="1" stop-color="#ffc46e" stop-opacity="0"/></radialGradient>' +
-      '</defs>';
-
-    out += '<rect width="' + LSC_W + '" height="' + LSC_H + '" fill="url(#lscSky)"/>';
-
-    var pts = [];
-    for (var sy = 0; sy <= LSC_H; sy += 40) {
-      pts.push({ y: sy, cx: lscCX(sy), hw: lscHalfW(sy) });
-    }
-
-    out += '<rect width="' + LSC_W + '" height="' + LSC_H + '" fill="url(#lscSide)"/>';
-
-    out += '<g opacity=".26">';
-    for (var bx = -40; bx < LSC_W + 60; bx += 104) {
-      var bh2 = 108 + ((bx * 37) % 46 + 46) % 46;
-      out += '<path d="M' + bx + ' ' + bh2 + 'L' + (bx + 62) + ' ' + (bh2 - 42) + 'L' + (bx + 120) + ' ' + bh2 + 'Z" fill="#5f5245"/>';
-    }
-    out += '</g>';
-
-    var stTop = 'M' + lscN(pts[0].cx - pts[0].hw) + ' -20';
-    for (var b = 0; b < pts.length; b++) stTop += 'L' + lscN(pts[b].cx - pts[b].hw) + ' ' + pts[b].y;
-    for (var c = pts.length - 1; c >= 0; c--) stTop += 'L' + lscN(pts[c].cx + pts[c].hw) + ' ' + pts[c].y;
-    out += '<path d="' + stTop + 'L' + lscN(pts[0].cx + pts[0].hw) + ' -20Z" fill="url(#lscStone)"/>';
-
-    var y = 0, row = 0;
-    while (y < LSC_H + 100) {
-      var cx0 = lscCX(y), hw = lscHalfW(y), sc = lscScale(y);
-      var step = 104 * sc;
-      var y2 = Math.min(LSC_H, y + step);
-      var cx1 = lscCX(y2), hw2 = lscHalfW(y2);
-      out += '<path d="M' + lscN(cx0 - hw) + ' ' + lscN(y) + 'L' + lscN(cx1 - hw2) + ' ' + lscN(y2) +
-        'L' + lscN(cx1 + hw2) + ' ' + lscN(y2) + 'L' + lscN(cx0 + hw) + ' ' + lscN(y) + 'Z" fill="' +
-        (row % 3 === 0 ? '#a1b5c2' : row % 3 === 1 ? '#8ba3b1' : '#95abba') + '" opacity=".26"/>';
-      out += '<path d="M' + lscN(cx0 - hw) + ' ' + lscN(y) + 'Q' + lscN(cx0) + ' ' + lscN(y + 5 * sc) + ' ' + lscN(cx0 + hw) + ' ' + lscN(y) +
-        '" stroke="#5f7d90" stroke-width="' + lscN(.8 + sc * 1.1) + '" fill="none" opacity=".34"/>';
-      var off = (row % 2) ? .5 : 0;
-      for (var j = 0; j <= 4; j++) {
-        var fx = -1 + 2 * ((j + off) / 4);
-        out += '<path d="M' + lscN(cx0 + fx * hw) + ' ' + lscN(y) + 'L' + lscN(cx1 + fx * hw2) + ' ' + lscN(y2) +
-          '" stroke="#5f7d90" stroke-width="' + lscN(.5 + sc * .8) + '" opacity=".16"/>';
-      }
-      y += step; row++;
-    }
-
-    var centerLight = '<path d="M' + lscN(pts[0].cx - 60) + ' 0L' + lscN(pts[0].cx + 60) + ' 0L' + lscN(pts[pts.length - 1].cx + 260) + ' ' + LSC_H +
-      'L' + lscN(pts[pts.length - 1].cx - 260) + ' ' + LSC_H + 'Z" fill="#ffe7bf" opacity=".1"/>';
-    out += centerLight;
-
-    var ptStrL = '', ptStrR = '';
-    for (var e = 0; e < pts.length; e++) {
-      ptStrL += 'L' + lscN(pts[e].cx - pts[e].hw) + ' ' + pts[e].y;
-      ptStrR += 'L' + lscN(pts[e].cx + pts[e].hw) + ' ' + pts[e].y;
-    }
-    out += '<path d="M' + lscN(pts[0].cx - pts[0].hw) + ' 0' + ptStrL + '" fill="none" stroke="#56707f" stroke-width="9" opacity=".42"/>';
-    out += '<path d="M' + lscN(pts[0].cx + pts[0].hw) + ' 0' + ptStrR + '" fill="none" stroke="#56707f" stroke-width="9" opacity=".42"/>';
-
-    var rows = [];
-    y = 0; row = 0;
-    while (y < LSC_H + 300) {
-      rows.push({ y: y, s: lscScale(y), idx: row });
-      y += 172 * lscScale(y) + 38;
-      row++;
-    }
-
-    var frameTrees = [
-      { x: 62, y: 980, r: 210, sd: 5001 }, { x: 40, y: 1460, r: 240, sd: 5002 },
-      { x: 96, y: 1930, r: 220, sd: 5003 }, { x: 1438, y: 1020, r: 220, sd: 5004 },
-      { x: 1462, y: 1500, r: 250, sd: 5005 }, { x: 1400, y: 1960, r: 230, sd: 5006 }
-    ];
-    frameTrees.forEach(function (ft) {
-      out += lscMaple(ft.x, ft.y, ft.r, ft.sd, 1);
-    });
-
-    rows.forEach(function (r) {
-      var bh = 228 * r.s;
-      var cx = lscCX(r.y), hw = lscHalfW(r.y);
-      var edgeL = cx - hw, edgeR = cx + hw;
-      out += lscMaple(edgeL - 26 * r.s, r.y - bh * 1.08, 122 * r.s, 1100 + r.idx * 17, 1);
-      out += lscMaple(edgeR + 26 * r.s, r.y - bh * 1.08, 122 * r.s, 2100 + r.idx * 19, 1);
-      out += lscShop('l', r.y, r.s, r.idx).body;
-      out += lscShop('r', r.y, r.s, r.idx + 1).body;
-    });
-
-    var stalls = [
-      { y: 760, side: -1, v: 0 }, { y: 1010, side: 1, v: 1 }, { y: 1260, side: -1, v: 2 },
-      { y: 1500, side: 1, v: 3 }, { y: 1740, side: -1, v: 4 }, { y: 1970, side: 1, v: 5 }
-    ];
-    stalls.forEach(function (st, i) {
-      var s = lscScale(st.y);
-      var x = lscCX(st.y) + st.side * lscHalfW(st.y) * .5;
-      out += lscStall(x, st.y, s, 3300 + i * 41, st.v);
-    });
-
-    var rr = mulberry32(20261023);
-    var people = [];
-    for (var pi = 0; pi < 126; pi++) {
-      var py = 160 + rr() * 2020;
-      var phw = lscHalfW(py) * .78;
-      var px = lscCX(py) + (rr() * 2 - 1) * phw;
-      people.push({ y: py, x: px, s: lscScale(py), i: pi });
-    }
-    people.sort(function (a, b) { return a.y - b.y; });
-    people.forEach(function (pp) {
-      var k = .5 * pp.s;
-      var umbrella = rr() < .22;
-      if (umbrella) out += lscUmbrella(pp.x, pp.y - 118 * k, 58 * k, rr() < .5);
-      out += lscPerson(pp.x, pp.y, k, {
-        shirt: LSC_CLOTH[Math.floor(rr() * LSC_CLOTH.length)],
-        pants: LSC_PANTS[Math.floor(rr() * LSC_PANTS.length)],
-        skin: LSC_SKIN[Math.floor(rr() * LSC_SKIN.length)],
-        hair: LSC_HAIR[Math.floor(rr() * LSC_HAIR.length)],
-        hat: rr() < .16 ? 'straw' : rr() < .16 ? 'bun' : 'none',
-        basket: rr() < .2
-      });
-    });
-
-    out += lscMaple(10, 60, 300, 5001, 1);
-    out += lscMaple(250, -30, 180, 5011, 1);
-    out += lscMaple(1490, 40, 300, 5002, 1);
-    out += lscMaple(1250, -40, 180, 5012, 1);
-    out += lscMaple(0, 2120, 280, 5003, 1);
-    out += lscMaple(1500, 2090, 270, 5004, 1);
-    out += '<path d="M34 2200q10 -132 34 -204l26 5q-24 92 -26 199Z" fill="#3a271a"/>';
-    out += '<path d="M1466 2200q-12 -140 -38 -210l-26 7q24 96 30 203Z" fill="#3a271a"/>';
-
-    out += '<rect width="' + LSC_W + '" height="460" fill="url(#lscFade)"/>';
-    return out;
-  }
-
-  function initLaneZones() {
-    var lane = $('#street');
-    var scene = $('#laneScene');
-    if (!lane || !scene) return;
-
-    var wrap = $('#laneSceneWrap');
-    var fill = $('#laneHudFill');
-    var count = $('#laneHudCount');
-    var hint = $('#laneHint');
-    var endBox = $('#laneEnd');
-    var range = $('#laneRange');
-    var knob = $('.lane__rail-leaf');
-    var chapters = [$('#intro'), $('#morning'), $('#vendors'), $('#flavors')].filter(Boolean);
-    var raf = 0;
-    var lastP = -1;
-    var span = 1;
-    var travel = 1;
-    var dragMoved = false;
-
-    var LANE_REWRITES = [
-      { from: '王姐咸鱼档', name: '陈婆糖水铺', sub: '冰镇绿豆沙', meta: '午后 · 一碗', mark: '糖', accent: '#7a8a4a', flavor: null,
-        desc: '糖水在锅里熬到起沙，绿豆一颗颗都开了花。下午三点最热的时候，门口的小板凳总是不够坐。',
-        quote: '“先喝口凉的，话慢慢说。天热，人也燥。”' },
-      { from: '西南调味铺', name: '老裁缝铺', sub: '改衣补裤', meta: '量体 · 三十年', mark: '剪', accent: '#8a6a3a', flavor: null,
-        desc: '一台缝纫机踩了三十年，抽屉里全是扣子与线轴。谁家孩子的裤脚长了，都往这儿送。',
-        quote: '“衣服旧不要紧，合身就好。人也一样。”' },
-      { from: '辛香调料行', name: '杂货小卖部', sub: '酱油火柴', meta: '街坊 · 赊账', mark: '杂', accent: '#b9794a', flavor: null,
-        desc: '酱油、火柴、针线、汽水，货架挤到门口。赊账记在烟盒背面，年底一起算，从没红过脸。',
-        quote: '“缺什么喊一声，我给你留着。”' }
-    ];
-    LANE_REWRITES.forEach(function (w) {
-      for (var i = LANE_SHOPS.length - 1; i >= 0; i--) {
-        if (LANE_SHOPS[i].name === w.from) {
-          var s = LANE_SHOPS[i];
-          s.name = w.name; s.sub = w.sub; s.meta = w.meta; s.mark = w.mark;
-          s.accent = w.accent; s.flavor = w.flavor; s.desc = w.desc; s.quote = w.quote;
-          break;
-        }
-      }
-    });
-
-    var ZONES = [      {
-        key: 'gate', w: 100,
-        plate: { src: 'assets/images/lane/scenes/alley-green.jpg', inset: '0 0 0 0', pos: '48% 54%', rot: 0 },
-        deco:
-          '<div class="lane-titlecard"><b>市井老街</b><small>慢走 · 慢慢读</small><span>巷口 · 一九二七</span></div>' +
-          '<span class="lane-stamp" style="right:9%;top:15%">街坊<br>留念</span>' +
-          '<div class="lane-doodle" style="left:62%;bottom:21%;--r:-2deg">往里走，还有热气</div>' +
-          '<div class="lane-tape" style="left:1.6rem;top:2rem;--r:-7deg"></div>' +
-          '<div class="lane-tape lane-tape--small" style="left:44%;bottom:9%;--r:4deg"></div>',
-        tapes: [],
-        signs: []
-      },
-      {
-        key: 'market', w: 150,
-        plate: { src: 'assets/images/lane/scenes/market.jpg', inset: '6% 0 11% 0', pos: '50% 52%', rot: -.5 },
-        deco:
-          '<div class="lane-doodle" style="right:4.5%;bottom:15%;--r:2deg">早市 · 六点半</div>' +
-          '<span class="lane-stamp" style="left:6%;top:10%">人间<br>烟火</span>',
-        tapes: [[4.6, 9.5, -8], [96.2, 10, 7], [4.2, 86, -6], [96, 84.5, 6]],
-        signs: [[12, 34, -2], [26, 27.5, 1.6], [39.5, 33, -1], [53, 27, 2], [67, 33.5, -1.6], [81, 28, 1]]
-      },
-      {
-        key: 'shops', w: 108, cls: 'lane-zone--kraft',
-        plate: { src: 'assets/images/lane/scenes/shop-ink.jpg', inset: '6% 6% 14% 0', pos: '50% 48%', rot: -1 },
-        plate2: { src: 'assets/images/lane/scenes/street-lantern.jpg', inset: '57% 15% 8% 65%', pos: '50% 50%', rot: 2.4 },
-        deco:
-          '<span class="lane-stamp" style="right:7%;bottom:12%">手作<br>老街</span>' +
-          '<div class="lane-doodle" style="left:6%;bottom:13%;--r:-3deg">老铺速写 · 壹</div>',
-        tapes: [[7, 9, -8], [88, 10, 7], [63, 57, -6], [86, 57, 6]],
-        signs: [[15, 24, -2], [29, 31, 1.6], [21, 43, -1], [44, 27, 2], [58, 36, -1.6], [70, 23, 1]]
-      },
-      {
-        key: 'tail', w: 146, cls: 'lane-zone--tail',
-        plate: { src: 'assets/images/lane/scenes/maple.png', inset: '0% 30% -1% 0%', pos: '46% 44%', rot: 0, blend: true },
-        deco:
-          '<aside class="lane-board">' +
-            '<span class="lane-board-note" style="left:6%;top:18%;--r:-2deg"><b>今日天气</b>晴，微风，适合坐在门口晒太阳。</span>' +
-            '<span class="lane-board-note" style="left:52%;top:13%;--r:2.4deg"><b>停电通知</b>周六 8:00—11:00 线路检修，早点铺照常生火。</span>' +
-            '<span class="lane-board-note" style="left:9%;top:47%;--r:1.2deg"><b>招领</b>谁家的小橘猫又蹲在糖水铺门口了，来领。</span>' +
-            '<span class="lane-board-note lane-board-note--photo" style="left:54%;top:45%;--r:-1.6deg"><i></i>槐树下 · 乘凉的老街坊</span>' +
-            '<span class="lane-board-note" style="left:30%;top:73%;--r:-2deg"><b>慢慢生活</b>修鞋摊周五出摊，老地方。</span>' +
-          '</aside>' +
-          '<span class="lane-stamp" style="left:60%;top:12%">岁月<br>留痕</span>',
-        tapes: [[3.5, 7, -7], [72, 6, 6]],
-        signs: [[63, 31, -2], [63, 41, 1.6], [63, 51, -1.4], [63, 61, 1.8]]
-      }
-    ];
-
-    function seeded(seed) {
-      var a = seed | 0;
-      return function () {
-        a = (a + 0x6D2B79F5) | 0;
-        var t = Math.imul(a ^ (a >>> 15), 1 | a);
-        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-      };
-    }
-
-    function tornClip(seed) {
-      var r = seeded(seed);
-      var pts = [];
-      var n = 24;
-      var i;
-      var amp = 1.5;
-      for (i = 0; i <= n; i++) pts.push((i / n * 100).toFixed(2) + '% ' + (r() * amp).toFixed(2) + '%');
-      for (i = 1; i <= n; i++) pts.push((100 - r() * amp).toFixed(2) + '% ' + (i / n * 100).toFixed(2) + '%');
-      for (i = n - 1; i >= 0; i--) pts.push((i / n * 100).toFixed(2) + '% ' + (100 - r() * amp).toFixed(2) + '%');
-      for (i = n - 1; i >= 1; i--) pts.push((r() * amp).toFixed(2) + '% ' + (i / n * 100).toFixed(2) + '%');
-      return 'polygon(' + pts.join(',') + ')';
-    }
-
-    function addPlate(zone, cfg, seed) {
-      if (!cfg) return;
-      var d = document.createElement('div');
-      d.className = 'lane-plate' + (cfg.blend ? ' lane-plate--blend' : '');
-      d.style.backgroundImage = 'url("' + cfg.src + '")';
-      d.style.inset = cfg.inset;
-      d.style.backgroundPosition = cfg.pos || '50% 50%';
-      d.style.transform = 'rotate(' + (cfg.rot || 0) + 'deg)';
-      d.style.clipPath = tornClip(seed);
-      zone.appendChild(d);
-    }
-
-    function addLeaves(zone, seed, n) {
-      var box = document.createElement('div');
-      box.className = 'lane__leaves';
-      var r = seeded(seed);
-      var hues = ['#c0522c', '#b2451f', '#d07a3c', '#a83a1c'];
-      for (var i = 0; i < n; i++) {
-        var s = document.createElement('span');
-        s.className = 'lane-leaf';
-        s.style.setProperty('--x', (r() * 96 + 2).toFixed(1) + '%');
-        s.style.setProperty('--s', (8 + r() * 7).toFixed(1) + 'px');
-        s.style.setProperty('--c', hues[i % hues.length]);
-        s.style.setProperty('--dur', (13 + r() * 10).toFixed(1) + 's');
-        s.style.setProperty('--delay', (-r() * 18).toFixed(1) + 's');
-        box.appendChild(s);
-      }
-      zone.appendChild(box);
-    }
-
-    var shopIndex = 0;
-
-    ZONES.forEach(function (cfg, zi) {
-      var zone = document.createElement('section');
-      zone.className = 'lane-zone' + (cfg.cls ? ' ' + cfg.cls : '');
-      zone.style.width = cfg.w + 'vw';
-      zone.setAttribute('data-zone', cfg.key);
-      zone.style.clipPath = tornClip(2200 + zi * 17);
-      if (zi) {
-        zone.style.marginLeft = '-4.5vw';
-        zone.style.zIndex = String(zi + 1);
-      }
-
-      addPlate(zone, cfg.plate, 900 + zi * 37);
-      addPlate(zone, cfg.plate2, 1700 + zi * 53);
-
-      (cfg.tapes || []).forEach(function (t) {
-        var tape = document.createElement('span');
-        tape.className = 'lane-tape';
-        tape.style.left = t[0] + '%';
-        tape.style.top = t[1] + '%';
-        tape.style.setProperty('--r', t[2] + 'deg');
-        zone.appendChild(tape);
-      });
-
-      if (cfg.deco) zone.insertAdjacentHTML('beforeend', cfg.deco);
-      addLeaves(zone, 400 + zi * 91, zi === 0 ? 5 : 7);
-
-      (cfg.signs || []).forEach(function (pos) {
-        var idx = shopIndex++;
-        var shop = LANE_SHOPS[idx];
-        if (!shop) return;
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'lane-sign';
-        b.setAttribute('data-shop', String(idx));
-        b.style.left = pos[0] + '%';
-        b.style.top = pos[1] + '%';
-        b.style.setProperty('--r', pos[2] + 'deg');
-        b.setAttribute('aria-label', '走进 ' + shop.name + ' · ' + shop.meta);
-        b.innerHTML =
-          '<i>' + (idx < 9 ? '0' : '') + (idx + 1) + '</i>' +
-          '<b>' + shop.name + '</b>' +
-          '<em>' + shop.sub + '</em>';
-        zone.appendChild(b);
-      });
-
-      scene.appendChild(zone);
-    });
-
-    scene.addEventListener('click', function (e) {
-      if (dragMoved) { dragMoved = false; return; }
-      var shopEl = e.target.closest ? e.target.closest('[data-shop]') : null;
-      if (shopEl) {
-        openShop(LANE_SHOPS[Number(shopEl.getAttribute('data-shop'))]);
-        playCue('wood');
-        return;
-      }
-      var vendorEl = e.target.closest ? e.target.closest('[data-vendor]') : null;
-      if (vendorEl) {
-        openVendor(VENDORS[Number(vendorEl.getAttribute('data-vendor'))]);
-        playCue('paper');
-      }
-    });
-
-    /* 拖拽画卷：鼠标按住左右拖，映射成页面纵向进度 */
-    var drag = null;
-    if (wrap) {
-      wrap.addEventListener('pointerdown', function (e) {
-        if (e.button !== 0 || e.pointerType !== 'mouse') return;
-        drag = { x: e.clientX, moved: 0 };
-        dragMoved = false;
-      });
-      window.addEventListener('pointermove', function (e) {
-        if (!drag) return;
-        var dx = e.clientX - drag.x;
-        drag.x = e.clientX;
-        drag.moved += Math.abs(dx);
-        if (drag.moved > 8) {
-          dragMoved = true;
-          wrap.classList.add('is-dragging');
-          jump(window.pageYOffset - dx * (span / travel));
-        }
-      });
-      window.addEventListener('pointerup', function () {
-        if (!drag) return;
-        drag = null;
-        wrap.classList.remove('is-dragging');
-        window.setTimeout(function () { dragMoved = false; }, 60);
-      });
-    }
-
-    function laneTop() {
-      return lane.getBoundingClientRect().top + window.pageYOffset;
-    }
-
-    var docEl = document.documentElement;
-    function jump(y) {
-      var prev = docEl.style.scrollBehavior;
-      docEl.style.scrollBehavior = 'auto';
-      window.scrollTo(0, y);
-      docEl.style.scrollBehavior = prev;
-    }
-
-    function seek(p) {
-      jump(laneTop() + p * span);
-    }
-
-    if (range) {
-      range.addEventListener('input', function () {
-        seek(Number(range.value) / 1000);
-      });
-    }
-
-    function measure() {
-      span = Math.max(1, lane.offsetHeight - window.innerHeight);
-      travel = Math.max(1, scene.getBoundingClientRect().width - window.innerWidth);
-    }
-
-    function update() {
-      raf = 0;
-      var rect = lane.getBoundingClientRect();
-      var p = span > 0 ? (-rect.top) / span : 0;
-      if (p < 0) p = 0; else if (p > 1) p = 1;
-      if (Math.abs(p - lastP) < .0008) return;
-      lastP = p;
-
-      scene.style.transform = 'translate3d(' + (-p * travel).toFixed(2) + 'px,0,0)';
-      if (fill) fill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
-      if (knob) knob.style.left = (p * 100).toFixed(3) + '%';
-      if (range && document.activeElement !== range) range.value = String(Math.round(p * 1000));
-      if (count) {
-        var n = Math.max(1, Math.min(LANE_SHOPS.length, 1 + Math.floor(p * LANE_SHOPS.length)));
-        var txt = (n < 10 ? '0' + n : n) + ' / ' + LANE_SHOPS.length;
-        if (count.textContent !== txt) count.textContent = txt;
-      }
-      var step = p < .2 ? 0 : p < .49 ? 1 : p < .74 ? 2 : 3;
-      if (lane.getAttribute('data-step') !== String(step)) lane.setAttribute('data-step', String(step));
-      chapters.forEach(function (ch, ci) { ch.classList.toggle('is-here', ci === step); });
-      if (endBox) {
-        var endOn = p > .84;
-        endBox.classList.toggle('is-on', endOn);
-        endBox.style.opacity = endOn ? '1' : '0';
-        endBox.style.transform = endOn ? 'translate(-50%, 0) rotate(-.6deg)' : 'translate(-50%, 16px) rotate(-.6deg)';
-      }
-      if (hint) hint.style.opacity = p > .92 ? '0' : '';
-    }
-
-    function onScroll() { if (!raf) raf = requestAnimationFrame(update); }
-    function onResize() { measure(); lastP = -1; onScroll(); }
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onResize);
-    measure();
-    update();
-  }
-
   /* ---------------------------------------------------------
-     4b. Single-image horizontal old street (the approved painting)
+     7b. 时辰时间轴（拖动 / 点击刻度）
   --------------------------------------------------------- */
-  function initLane() {
-    var lane = $('#street');
-    var scene = $('#laneScene');
-    if (!lane || !scene) return;
 
-    var wrap = $('#laneSceneWrap');
-    var fill = $('#laneHudFill');
-    var count = $('#laneHudCount');
-    var hint = $('#laneHint');
-    var endBox = $('#laneEnd');
-    var range = $('#laneRange');
-    var knob = $('.lane__rail-leaf');
-    var chapters = [$('#intro'), $('#morning'), $('#vendors'), $('#flavors')].filter(Boolean);
-    var raf = 0;
-    var lastP = -1;
-    var span = 1;
-    var travel = 1;
-    var dragMoved = false;
-    var drag = null;
-
-    /* 新长卷上的 11 家铺子。坐标按 2064×512 原图比例标定。 */
-    var LANE_SHOPS_NEW = [
-      { x: .169, y: .56, r: 1.8, name: '包子铺', keeper: '李桂芳', mark: '包', meta: '寅时生火 · 三十七年', accent: '#b9794a',
-        quote: '“趁热吃，凉了就少一口香。”',
-        story: '李桂芳十六岁进这条街，先在包子铺帮工，后来把铺子接了下来。每天寅时起面，天刚亮第一笼就出笼。她说自己没离开过这条街，街坊的口味倒是一茬一茬地记住了。',
-        goods: '鲜肉包 · 现磨豆浆',
-        goodsStory: '前腿肉手工剁馅，面皮要发到按下去能慢慢回弹。配一碗现磨豆浆，是赶早的人最稳妥的一顿。' },
-      { x: .221, y: .56, r: -1.4, name: '烧烤铺', keeper: '赵德顺', mark: '烤', meta: '申时出摊 · 二十年', accent: '#c8402f',
-        quote: '“火别急，肉要慢慢烤。”',
-        story: '赵师傅白天备料，傍晚把炭炉推到门口。老街的夜从他点火开始，下了班的人围着小桌坐，烤串的油滴在炭上，滋啦一声，话就多了。',
-        goods: '炭火羊肉串',
-        goodsStory: '羊肉提前用洋葱和孜然腌透，现穿现烤，火候全看手上那把扇子。' },
-      { x: .278, y: .56, r: 1.2, name: '青菜铺', keeper: '阿珍', mark: '菜', meta: '卯时开摊 · 两代人', accent: '#6f8a4a',
-        quote: '“菜叶子上的水，骗不了人。”',
-        story: '阿珍每天四点到批发市场，把带着露水的菜挑回老街。谁家今天想吃什么，她比自家人还清楚。摊子不大，却把半条街的饭桌都接住了。',
-        goods: '时令青菜 · 本地瓜果',
-        goodsStory: '菜不图好看，图个新鲜。雨天少进一点，晴天多摆两筐，卖完就收摊。' },
-      { x: .371, y: .56, r: -.8, name: '杂货铺', keeper: '周伯', mark: '杂', meta: '辰时开门 · 四十一年', accent: '#8a6a3a',
-        quote: '“缺什么喊一声，我给你留着。”',
-        story: '周伯的铺子里什么都有：酱油、火柴、针线、电池，还有小孩舍不得买的玻璃弹珠。赊账记在烟盒背面，年底一起算，几十年没红过脸。',
-        goods: '油盐酱醋 · 日用杂货',
-        goodsStory: '货架挤到门口，找东西得侧着身。周伯总说，别急着买，先想想家里是不是还有。' },
-      { x: .463, y: .56, r: 1.6, name: '面馆', keeper: '陈叔', mark: '面', meta: '巳时开火 · 二十八年', accent: '#c88a2e',
-        quote: '“面要趁热，话要慢慢说。”',
-        story: '陈叔的面馆只有六张桌子，中午却要翻好几轮。面是凌晨和的，汤是前一晚吊的。老街人吃面不讲排场，坐下、吃完、抹嘴，前后不过一刻钟。',
-        goods: '红烧牛肉面',
-        goodsStory: '牛腱子小火炖到筷子一戳就透，面条下锅前现抻。最后一勺辣油，是陈叔从老家带来的方子。' },
-      { x: .539, y: .56, r: -1.1, name: '老裁缝铺', keeper: '沈师傅', mark: '剪', meta: '量体 · 三十三年', accent: '#8a6a3a',
-        quote: '“衣服旧不要紧，合身就好。”',
-        story: '沈师傅的缝纫机踩了三十三年，抽屉里全是扣子、线轴和旧纸样。谁家孩子的裤脚长了，谁家老人的棉袄要改，都往这儿送。',
-        goods: '改衣补裤 · 手工盘扣',
-        goodsStory: '沈师傅量体不用软尺，眼睛一看，手一摸，尺寸就差不了多少。盘扣是一针一线绕出来的，急不得。' },
-      { x: .606, y: .56, r: 1.9, name: '老酒铺', keeper: '沈家', mark: '酒', meta: '酉时 · 一盅', accent: '#b9794a',
-        quote: '“酒是慢的，话也是。”',
-        story: '酒坛在墙角码了半人高，红布封口，绳子一解，米香就漫出来。下工的人爱在这儿站一会儿，一盅酒，几句闲话，把一天的乏卸下来。',
-        goods: '自酿米酒 · 桂花酿',
-        goodsStory: '米酒是自家蒸的糯米，酒曲也是老方子。桂花酿要等秋天，桂花落进酒坛，封到过年才开。' },
-      { x: .676, y: .56, r: -1.6, name: '大排档', keeper: '阿强', mark: '档', meta: '戌时开灶 · 十八年', accent: '#c8402f',
-        quote: '“再坐一会儿，汤还热。”',
-        story: '阿强的灶台支在铺子门口，火一开，半条街都闻得到。白天他买菜备料，晚上和媳妇一个炒菜一个收桌，忙到最后一桌客人走。',
-        goods: '爆炒腰花 · 砂锅粥',
-        goodsStory: '腰花要大火快炒，晚几秒就老；砂锅粥从下午就开始煨，米粒开了花，海鲜的鲜味才肯出来。' },
-      { x: .748, y: .56, r: 1.3, name: '糖水铺', keeper: '陈婆', mark: '糖', meta: '午后 · 一碗', accent: '#7a8a4a',
-        quote: '“先喝口凉的，话慢慢说。”',
-        story: '陈婆的糖水在锅里熬到起沙，绿豆一颗颗都开了花。下午三点最热的时候，门口的小板凳总是不够坐。她一边盛糖水，一边听街坊说家常。',
-        goods: '冰镇绿豆沙 · 红豆双皮奶',
-        goodsStory: '绿豆要提前泡，火候到了才起沙；双皮奶只用当天送来的水牛奶，甜味放得轻，吃完不腻。' },
-      { x: .824, y: .56, r: -1.2, name: '修鞋摊', keeper: '老孙', mark: '鞋', meta: '街角 · 三十年', accent: '#a8905f',
-        quote: '“还能穿，就再走一段。”',
-        story: '老孙的摊子只有一张矮凳、一架手摇补鞋机。鞋底磨了、拉链坏了、包带断了，街坊都拿来找他。他话不多，手上的活却从不糊弄。',
-        goods: '补鞋 · 修包 · 换拉链',
-        goodsStory: '老孙说，现在买新鞋容易，可一双鞋穿久了，脚认它。能补的，就别急着扔。' },
-      { x: .913, y: .56, r: 1.7, name: '茶馆', keeper: '张奶奶', mark: '茶', meta: '午后 · 一壶', accent: '#7a8d5a',
-        quote: '“坐下歇歇，茶还热。”',
-        story: '茶馆在街尾的大树下，几张旧木桌，一壶茶能坐一下午。张奶奶不催客，谁来都添水。下棋的、听戏的、躲太阳的，都把这儿当半个家。',
-        goods: '茉莉花茶 · 盖碗茶',
-        goodsStory: '茶叶不求贵，水要滚，壶要烫。张奶奶说，茶好不好，喝的人心里有数。' }
-    ];
-
-    var SPOTS = LANE_SHOPS_NEW.map(function (s) {
-      return { type: 'shop', x: s.x, y: s.y, label: s.name, hint: s.keeper, r: s.r, size: 'l', shop: s };
-    });
-    SPOTS.push({ type: 'board', x: .122, y: .59, label: '街坊留言', hint: '点开看便签', r: -2, size: 'm' });
-
-    var spotsHTML = SPOTS.map(function (sp, i) {
-      return '<button class="lane-spot lane-spot--' + sp.type + (sp.size === 'l' ? ' lane-spot--wide' : '') + '" type="button" data-i="' + i + '"' +
-        ' style="left:' + (sp.x * 100).toFixed(2) + '%;top:' + (sp.y * 100).toFixed(2) + '%;--r:' + (sp.r || 0) + 'deg"' +
-        ' aria-label="' + sp.label + '，点开看看">' +
-        '<span class="lane-spot__ring" aria-hidden="true"></span>' +
-        '<span class="lane-spot__tag"><b>' + sp.label + '</b><i>' + sp.hint + '</i></span>' +
-      '</button>';
-    }).join('');
-
-    var walkerSVG =
-      '<svg class="lane-actor__fig" viewBox="0 0 40 72" aria-hidden="true">' +
-        '<ellipse class="lane-actor__shadow" cx="20" cy="69" rx="11" ry="2.2"/>' +
-        '<circle cx="20" cy="10" r="5" fill="#5f4029"/>' +
-        '<path class="lane-actor__coat" d="M14 17h12l3 19-4 6v20h-4l-2-16-2 16h-4V42l-4-6 3-19z" fill="#8a5a3a"/>' +
-        '<path class="lane-actor__leg lane-actor__leg--a" d="M17 44 14 68" stroke="#4b3323" stroke-width="3.2" stroke-linecap="round"/>' +
-        '<path class="lane-actor__leg lane-actor__leg--b" d="M23 44 27 68" stroke="#4b3323" stroke-width="3.2" stroke-linecap="round"/>' +
-        '<path class="lane-actor__arm" d="M13 23c-4 4-5 8-4 12" stroke="#6b4a32" stroke-width="3" stroke-linecap="round" fill="none"/>' +
-      '</svg>';
-    var catSVG =
-      '<svg class="lane-actor__fig" viewBox="0 0 54 38" aria-hidden="true">' +
-        '<ellipse class="lane-actor__shadow" cx="26" cy="35" rx="15" ry="2.1"/>' +
-        '<path class="lane-actor__tail" d="M38 26c8 1 11-5 9-11" stroke="#c88a2e" stroke-width="4" stroke-linecap="round" fill="none"/>' +
-        '<ellipse cx="25" cy="26" rx="14" ry="8" fill="#c88a2e"/>' +
-        '<circle cx="12" cy="20" r="7" fill="#d99a3e"/>' +
-        '<path d="M6 14l2 6 5-4zM17 14l-2 6-4-4z" fill="#d99a3e"/>' +
-        '<circle cx="9.5" cy="19" r="1" fill="#3a2418"/>' +
-        '<circle cx="14.5" cy="19" r="1" fill="#3a2418"/>' +
-        '<path d="M11 23l1.5-.5 1.5.5" stroke="#3a2418" stroke-width=".8" stroke-linecap="round" fill="none"/>' +
-      '</svg>';
-
-    scene.innerHTML =
-      '<div class="lane__single">' +
-        '<img class="lane__photo" src="assets/images/street-long.jpg" alt="手绘旧街长卷：旧街牌坊、包子铺、烧烤铺、青菜铺、杂货铺、面馆、老裁缝铺、老酒铺、大排档、糖水铺、修鞋摊与茶馆" draggable="false" decoding="async" />' +
-        '<div class="lane__ambient" aria-hidden="true">' +
-          '<span class="lane__light"></span>' +
-          '<span class="lane-steam" style="left:16.6%;top:33%;--s:1;--delay:-1s"></span>' +
-          '<span class="lane-steam" style="left:46%;top:34%;--s:.86;--delay:-3.2s"></span>' +
-          '<span class="lane-steam" style="left:67.2%;top:35%;--s:1.08;--delay:-4.4s"></span>' +
-          '<div class="lane__actors">' +
-            '<div class="lane-actor lane-actor--walker" style="left:33.6%;bottom:7.4%;--dur:19s;--delay:-5s">' + walkerSVG + '</div>' +
-            '<div class="lane-actor lane-actor--child" style="left:57.8%;bottom:7.1%;--dur:15s;--delay:-2s">' + walkerSVG + '</div>' +
-            '<div class="lane-actor lane-actor--cat" style="left:47.2%;bottom:8.2%;--dur:9s;--delay:-4s">' + catSVG + '</div>' +
-            '<div class="lane-actor lane-actor--cat lane-actor--cat-b" style="left:86.8%;bottom:7.8%;--dur:11s;--delay:-1.4s">' + catSVG + '</div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="lane__spots" id="laneSpots">' + spotsHTML + '</div>' +
-      '</div>';
-
-    var leafImgs = ['assets/leaves/maple-field.png', 'assets/leaves/maple-norway.png', 'assets/leaves/maple-sycamore.png'];
-    var leaves = '';
-    for (var li = 0; li < 22; li++) {
-      var near = li % 3 === 0;
-      var lsize = (near ? 13 + Math.random() * 9 : 6 + Math.random() * 6).toFixed(1);
-      leaves += '<span class="lane-fall ' + (near ? 'lane-fall--near' : 'lane-fall--far') + '" style="left:' + (-4 + Math.random() * 108).toFixed(1) + '%;width:' + lsize + 'px;height:' + lsize + 'px;' +
-        '--dur:' + (near ? 13 + Math.random() * 6 : 22 + Math.random() * 12).toFixed(1) + 's;--delay:' + (-Math.random() * 30).toFixed(1) + 's;' +
-        'background-image:url(' + leafImgs[li % leafImgs.length] + ')"></span>';
-    }
-    if (wrap && !$('.lane__leaves', wrap)) {
-      wrap.insertAdjacentHTML('beforeend',
-        '<div class="lane__leaves" aria-hidden="true">' + leaves + '</div>'
-      );
-    }
-
-    $$('.lane-spot', scene).forEach(function (el) {
-      var sp = SPOTS[Number(el.getAttribute('data-i'))];
-      el.addEventListener('click', function () {
-        if (dragMoved) { dragMoved = false; return; }
-        if (sp.type === 'board') { openBoard(); playCue('paper'); }
-        else { openShop(sp.shop); playCue('wood'); }
-      });
-    });
-
-    if (wrap) {
-      wrap.addEventListener('pointerdown', function (e) {
-        if (e.button !== 0 || e.pointerType !== 'mouse') return;
-        drag = { x: e.clientX, moved: 0 };
-        dragMoved = false;
-      });
-      window.addEventListener('pointermove', function (e) {
-        if (!drag) return;
-        var dx = e.clientX - drag.x;
-        drag.x = e.clientX;
-        drag.moved += Math.abs(dx);
-        if (drag.moved > 8) {
-          dragMoved = true;
-          wrap.classList.add('is-dragging');
-          jump(window.pageYOffset - dx * (span / travel));
-        }
-      });
-      window.addEventListener('pointerup', function () {
-        if (!drag) return;
-        drag = null;
-        wrap.classList.remove('is-dragging');
-        window.setTimeout(function () { dragMoved = false; }, 60);
-      });
-    }
-
-    function laneTop() {
-      return lane.getBoundingClientRect().top + window.pageYOffset;
-    }
-
-    var docEl = document.documentElement;
-    function jump(y) {
-      var prev = docEl.style.scrollBehavior;
-      docEl.style.scrollBehavior = 'auto';
-      window.scrollTo(0, y);
-      docEl.style.scrollBehavior = prev;
-    }
-    function seek(p) {
-      jump(laneTop() + p * span);
-    }
-
-    if (range) {
-      range.addEventListener('input', function () {
-        seek(Number(range.value) / 1000);
-      });
-    }
-
-    function measure() {
-      travel = Math.max(1, scene.getBoundingClientRect().width - window.innerWidth);
-      lane.style.height = Math.round(window.innerHeight + travel + window.innerHeight * .16) + 'px';
-      span = Math.max(1, lane.offsetHeight - window.innerHeight);
-    }
-
-    function update() {
-      raf = 0;
-      var rect = lane.getBoundingClientRect();
-      var p = span > 0 ? (-rect.top) / span : 0;
-      if (p < 0) p = 0; else if (p > 1) p = 1;
-      if (Math.abs(p - lastP) < .0006) return;
-      lastP = p;
-
-      var panP = Math.min(1, (p * span) / travel);
-      lane.style.setProperty('--pan', panP.toFixed(4));
-      scene.style.transform = 'translate3d(' + (-panP * travel).toFixed(2) + 'px,0,0)';
-      if (fill) fill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
-      if (knob) knob.style.left = (p * 100).toFixed(3) + '%';
-      if (range && document.activeElement !== range) range.value = String(Math.round(p * 1000));
-
-      var n = Math.max(1, Math.min(SPOTS.length, 1 + Math.floor(panP * SPOTS.length)));
-      if (count) {
-        var txt = (n < 10 ? '0' + n : n) + ' / ' + SPOTS.length;
-        if (count.textContent !== txt) count.textContent = txt;
-      }
-
-      var step = p < .18 ? 0 : p < .44 ? 1 : p < .7 ? 2 : 3;
-      if (lane.getAttribute('data-step') !== String(step)) lane.setAttribute('data-step', String(step));
-      chapters.forEach(function (ch, ci) { ch.classList.toggle('is-here', ci === step); });
-
-      if (endBox) {
-        var endOn = p > .84;
-        endBox.classList.toggle('is-on', endOn);
-        lane.classList.toggle('is-end', endOn);
-        var bNote = $('.lane__note--b');
-        if (bNote) bNote.style.opacity = endOn ? '0' : '';
-        endBox.style.opacity = endOn ? '1' : '0';
-        endBox.style.transform = endOn ? 'translate(-50%, 0) rotate(-.6deg)' : 'translate(-50%, 16px) rotate(-.6deg)';
-      }
-      if (hint) hint.style.opacity = p > .92 ? '0' : '';
-    }
-
-    function onScroll() { if (!raf) raf = requestAnimationFrame(update); }
-    function onResize() { measure(); lastP = -1; onScroll(); }
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onResize);
-    measure();
-    update();
-  }
-
-  var BOARD_NOTES = [
-    { title: '今日天气', meta: '写在立秋后的第三天', r: '-1.6deg',
-      text: '晴，微风。午后适合把竹椅搬到门口，晒一会儿太阳。谁家晒的被子别忘了收，四点以后露水就上来了。' },
-    { title: '停电通知', meta: '街道办 · 周五贴', r: '1.2deg',
-      text: '周六 8:00—11:00 线路检修，包子铺照常生火，糖水铺的冰柜提前存了冰。修鞋摊挪到老槐树底下，别扑空。' },
-    { title: '招领', meta: '陈婆糖水铺门口', r: '2deg',
-      text: '谁家的小橘猫又蹲在糖水铺门口了。不怕人，见谁都蹭裤脚。来领的时候带一小块鱼干，它认这个。' },
-    { title: '慢慢生活', meta: '修鞋摊 · 老孙', r: '-2deg',
-      text: '鞋底磨了别急着扔，拿来我看看。周五照常出摊，老地方。能补的，就再走一段。' },
-    { title: '茶话会', meta: '茶馆 · 张奶奶', r: '1.6deg',
-      text: '周日下午在老槐树下摆两张桌子，茶叶我出，开水管够。下棋的、听戏的、只想坐坐的，都来。' }
-  ];
-
-  function openBoard() {
-    var lb = $('#lightbox');
-    var panel = $('#lightboxPanel');
-    if (!lb || !panel) return;
-    panel.innerHTML =
-      '<div class="board-detail">' +
-        '<span class="board-detail__kicker">旧街 · 街坊留言板</span>' +
-        '<h3 class="board-detail__title">今天的板子，又贴满了</h3>' +
-        '<p class="board-detail__lead">点一张便签，放大看它写了什么。</p>' +
-        '<div class="board-detail__notes">' +
-          BOARD_NOTES.map(function (n, i) {
-            return '<button type="button" class="board-detail__note" data-note="' + i + '" style="--r:' + n.r + '">' +
-              '<b>' + n.title + '</b><span>' + n.text + '</span><i>点开 →</i></button>';
-          }).join('') +
-        '</div>' +
-        '<button type="button" class="board-detail__cta" data-board-close>收起公告板 <span aria-hidden="true">×</span></button>' +
-      '</div>';
-    $$('[data-note]', panel).forEach(function (btn) {
-      btn.addEventListener('click', function () { openBoardNote(Number(btn.getAttribute('data-note'))); });
-    });
-    var close = $('[data-board-close]', panel);
-    if (close) close.addEventListener('click', closeLightbox);
-    lb.classList.remove('is-vendor', 'is-shop', 'is-board');
-    lb.classList.add('is-open', 'is-board');
-    lb.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function openBoardNote(i) {
-    var note = BOARD_NOTES[i];
-    var lb = $('#lightbox');
-    var panel = $('#lightboxPanel');
-    if (!note || !lb || !panel) return;
-    panel.innerHTML =
-      '<div class="board-note-detail">' +
-        '<span class="board-note-detail__kicker">街坊留言 · 第 ' + (i + 1) + ' 张</span>' +
-        '<h3 class="board-note-detail__title">' + note.title + '</h3>' +
-        '<p class="board-note-detail__text">' + note.text + '</p>' +
-        '<div class="board-note-detail__foot">' +
-          '<span>' + note.meta + '</span>' +
-          '<button type="button" class="board-note-detail__back" data-board-back>← 回到公告板</button>' +
-        '</div>' +
-      '</div>';
-    var back = $('[data-board-back]', panel);
-    if (back) back.addEventListener('click', openBoard);
-    lb.classList.add('is-open', 'is-board');
-    lb.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function openShop(s) {
-    if (!s) return;
-    var lb = $('#lightbox');
-    var panel = $('#lightboxPanel');
-    if (!lb || !panel) return;
-    var f = FLAVORS[s.flavor];
-    var meta = [s.meta, s.keeper ? '摊主 ' + s.keeper : ''].filter(Boolean).join(' · ');
-    var story = s.story || s.desc || '铺子不大，却把一条街的日子都收在里头。';
-    var goods = s.goods || (f ? f.name : '');
-    var goodsStory = s.goodsStory || (f ? f.desc : '');
-    panel.innerHTML =
-      '<div class="shop-detail" style="--shop-accent:' + s.accent + '">' +
-        '<div class="shop-detail__head">' +
-          '<span class="shop-detail__mark" aria-hidden="true">' + s.mark + '</span>' +
-          '<div class="shop-detail__who">' +
-            '<span class="shop-detail__kicker">旧街 · 可推门而入</span>' +
-            '<h3 class="shop-detail__name">' + s.name + '</h3>' +
-            '<span class="shop-detail__meta">' + meta + '</span>' +
-          '</div>' +
-        '</div>' +
-        (s.quote ? '<blockquote class="shop-detail__quote">' + s.quote + '</blockquote>' : '') +
-        '<section class="shop-detail__section">' +
-          '<span class="shop-detail__section-label"><i>一</i>店铺与摊主故事</span>' +
-          '<p class="shop-detail__story">' + story + '</p>' +
-        '</section>' +
-        (goods
-          ? '<section class="shop-detail__section shop-detail__section--goods">' +
-              '<span class="shop-detail__section-label"><i>二</i>招牌美食 / 商品</span>' +
-              '<h4 class="shop-detail__goods">' + goods + '</h4>' +
-              '<p class="shop-detail__story">' + goodsStory + '</p>' +
-            '</section>'
-          : '') +
-        '<div class="shop-detail__foot">' +
-          '<span class="shop-detail__seal">摊主留言</span>' +
-          '<span>点开一间铺子，就是点开一段家常。</span>' +
-        '</div>' +
-      '</div>';
-    lb.classList.remove('is-vendor', 'is-board');
-    lb.classList.add('is-open', 'is-shop');
-    lb.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-
-  /* ---------------------------------------------------------
-     5. Timeline (range driven)
-  --------------------------------------------------------- */
   var TIMELINE_ECHO = [
     '6 岁的清晨与 60 岁的清晨，在这里重叠。',
     '18 岁的行李箱，也曾碾过这片刚醒来的青石板。',
@@ -1919,146 +331,6 @@
   }
 
   /* ---------------------------------------------------------
-     6. Vendors (dynamic)
-  --------------------------------------------------------- */
-  function makeAvatar(o) {
-    var skin = o.skin || '#f1c8a1';
-    var hairColor = o.hair || '#3a2a20';
-    var head = '<ellipse cx="50" cy="44" rx="19" ry="21" fill="' + skin + '"/>' +
-      '<circle cx="31" cy="46" r="4.4" fill="' + skin + '"/>' +
-      '<circle cx="69" cy="46" r="4.4" fill="' + skin + '"/>';
-    var face = '<circle cx="43" cy="44" r="1.9" fill="#2b1a12"/>' +
-      '<circle cx="57" cy="44" r="1.9" fill="#2b1a12"/>' +
-      '<path d="M38.5 38.5q4.5-2.6 9 0" fill="none" stroke="' + hairColor + '" stroke-width="1.8" stroke-linecap="round"/>' +
-      '<path d="M52.5 38.5q4.5-2.6 9 0" fill="none" stroke="' + hairColor + '" stroke-width="1.8" stroke-linecap="round"/>' +
-      '<path d="M50 45v4.5q-1.4 1.8-2.8.9" fill="none" stroke="#c98d68" stroke-width="1.4" stroke-linecap="round"/>' +
-      '<path d="M44 55q6 4 12 0" fill="none" stroke="#8a4a3a" stroke-width="1.8" stroke-linecap="round"/>' +
-      '<circle cx="37" cy="50" r="3.2" fill="#e07a6a" opacity=".25"/>' +
-      '<circle cx="63" cy="50" r="3.2" fill="#e07a6a" opacity=".25"/>';
-
-    var style = '';
-    if (o.style === 'scarf') {
-      style = '<path d="M29 45c0-16 9-27 21-27s21 11 21 27c-4-7-11-11-21-11s-17 4-21 11Z" fill="' + (o.hat || '#c8402f') + '"/>' +
-        '<path d="M66 33l12 7-3 8-10-7Z" fill="' + (o.hat || '#c8402f') + '"/>' +
-        '<circle cx="76" cy="43" r="2.2" fill="#f6ecda"/>';
-    } else if (o.style === 'cap') {
-      style = '<path d="M31 34c0-9 8-16 19-16s19 7 19 16Z" fill="' + (o.hat || '#5b4a3a') + '"/>' +
-        '<path d="M27 34h46v4c-8 3-38 3-46 0Z" fill="' + (o.hat2 || '#4a3a2c') + '"/>';
-    } else if (o.style === 'chef') {
-      style = '<rect x="33" y="28" width="34" height="7" rx="2" fill="#efe0c6"/>' +
-        '<path d="M35 28c-4 0-7-3-7-7s4-7 8-6c1-5 5-8 9-8s8 3 9 8c4-1 8 2 8 6s-3 7-7 7Z" fill="#fff8ea"/>';
-    } else if (o.style === 'bun' || o.style === 'graybun') {
-      var bunColor = o.style === 'graybun' ? '#b9b0a5' : hairColor;
-      style = '<path d="M31 45c0-16 8-26 19-26s19 10 19 26c-5-6-11-9-19-9s-14 3-19 9Z" fill="' + bunColor + '"/>' +
-        '<circle cx="50" cy="15" r="8.5" fill="' + bunColor + '"/>';
-      if (o.earrings) style += '<circle cx="30" cy="55" r="2.2" fill="#d9a441"/><circle cx="70" cy="55" r="2.2" fill="#d9a441"/>';
-    } else if (o.style === 'bucket') {
-      style = '<path d="M30 23c0 9 5 13 20 13s20-4 20-13Z" fill="' + (o.hat || '#7d6a4f') + '"/>' +
-        '<ellipse cx="50" cy="23" rx="23" ry="6.5" fill="' + (o.hat2 || '#8a7657') + '"/>';
-    }
-
-    var extra = '';
-    if (o.glasses) {
-      extra += '<g fill="none" stroke="#4a3226" stroke-width="1.5">' +
-        '<circle cx="43" cy="44" r="6"/><circle cx="57" cy="44" r="6"/>' +
-        '<path d="M49 44h2"/><path d="M37 43l-5-2"/><path d="M63 43l5-2"/></g>';
-    }
-    if (o.beard === 'mustache') {
-      extra += '<path d="M42 52q4-3 8 0q4-3 8 0q-4 4-8 2q-4 2-8-2Z" fill="' + hairColor + '"/>';
-    } else if (o.beard === 'full') {
-      extra += '<path d="M33 47c0 14 8 22 17 22s17-8 17-22c-2 8-7 12-17 12s-15-4-17-12Z" fill="' + hairColor + '" opacity=".9"/>';
-    } else if (o.beard === 'stubble') {
-      extra += '<path d="M36 50c2 10 7 15 14 15s12-5 14-15c-3 5-8 8-14 8s-11-3-14-8Z" fill="' + hairColor + '" opacity=".28"/>';
-    }
-
-    return '<svg class="vendor__avatar-svg" viewBox="0 0 100 100" aria-hidden="true">' +
-      '<circle cx="50" cy="50" r="50" fill="' + (o.bg || '#efe0c6') + '"/>' +
-      '<path d="M12 100c2-20 18-30 38-30s36 10 38 30Z" fill="' + (o.shirt || '#5a7d4f') + '"/>' +
-      '<rect x="42" y="57" width="16" height="15" rx="7" fill="' + skin + '"/>' +
-      head + style + face + extra +
-      '</svg>';
-  }
-
-  function openVendor(v) {
-    if (!v) return;
-    var lb = $('#lightbox');
-    var panel = $('#lightboxPanel');
-    if (!lb || !panel) return;
-    var accent = (v.avatar && v.avatar.shirt) || '#c8402f';
-    panel.innerHTML =
-      '<div class="vendor-detail" style="--vendor-accent:' + accent + '">' +
-        '<div class="vendor-detail__head">' +
-          '<div class="vendor-detail__avatar" aria-hidden="true">' + makeAvatar(v.avatar) + '</div>' +
-          '<div class="vendor-detail__who">' +
-            '<span class="vendor-detail__kicker">路上遇见的人</span>' +
-            '<h3 class="vendor-detail__name">' + v.name + '</h3>' +
-            '<span class="vendor-detail__trade">' + v.trade + '</span>' +
-          '</div>' +
-        '</div>' +
-        '<blockquote class="vendor-detail__quote">' + v.quote + '</blockquote>' +
-        '<div class="vendor-detail__story">' +
-          '<span class="vendor-detail__story-kicker">他的故事</span>' +
-          '<p>' + v.story + '</p>' +
-        '</div>' +
-        '<div class="vendor-detail__foot">' +
-          '<span class="vendor-detail__seal">街坊记得</span>' +
-          '<span>这条街上的每一张脸，都值得被慢慢认识。</span>' +
-        '</div>' +
-      '</div>';
-    lb.classList.remove('is-shop', 'is-board');
-    lb.classList.add('is-open', 'is-vendor');
-    lb.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-
-  /* ---------------------------------------------------------
-     7. Food lightbox
-  --------------------------------------------------------- */
-
-  function openLightbox(f, fromShop) {
-    if (!f) return;
-    var lb = $('#lightbox');
-    var panel = $('#lightboxPanel');
-    if (!lb || !panel) return;
-    panel.innerHTML =
-      (fromShop
-        ? '<button type="button" class="lightbox__back" data-back>← 回到「' + fromShop.name + '」</button>'
-        : '') +
-      '<img class="lightbox__img" src="' + f.img + '" alt="' + f.name + '" decoding="async" />' +
-      '<div class="lightbox__head">' +
-        '<span class="lightbox__emoji" aria-hidden="true">' + f.emoji + '</span>' +
-        '<h3 class="lightbox__name">' + f.name + '</h3>' +
-      '</div>' +
-      '<span class="lightbox__tag">' + f.tag + '</span>' +
-      '<p class="lightbox__food"><b>食物本味</b>' + f.desc + '</p>' +
-      '<div class="lightbox__life">' +
-        '<span class="lightbox__life-kicker">人间百味</span>' +
-        '<h4 class="lightbox__life-title">' + f.lifeTitle + '</h4>' +
-        '<p class="lightbox__life-text">' + f.life + '</p>' +
-      '</div>';
-    var back = panel.querySelector('[data-back]');
-    if (back && fromShop) back.addEventListener('click', function () { openShop(fromShop); });
-    lb.classList.remove('is-vendor', 'is-shop', 'is-board');
-    lb.classList.add('is-open');
-    lb.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeLightbox() {
-    var lb = $('#lightbox');
-    if (!lb) return;
-    lb.classList.remove('is-open', 'is-vendor', 'is-shop', 'is-board');
-    lb.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-  var lbClose = $('#lightboxClose');
-  if (lbClose) lbClose.addEventListener('click', closeLightbox);
-  var lbEl = $('#lightbox');
-  if (lbEl) lbEl.addEventListener('click', function (e) { if (e.target === lbEl) closeLightbox(); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { closeLightbox(); closeMenu(); }
-  });
-
-  /* ---------------------------------------------------------
      8. Night order (random dish)
   --------------------------------------------------------- */
   function buildNight() {
@@ -2066,8 +338,50 @@
     if (!btn) return;
     var name = $('#orderName'), desc = $('#orderDesc'), img = $('#orderImg');
     var detail = $('#orderDetail');
+    var plate = $('.night__plate');
+    var box = btn.closest('.night__order');
+    var shake = btn.closest('.night__shake') || box;
+    var flames = $('#nightFlames');
+    var tube = $('#qTube');
+    var lot = $('#orderLot');
+    var hint = $('#qHint');
     var symptom = $('#orderSymptom'), yi = $('#orderYi'), ji = $('#orderJi');
     var last = -1;
+    var orders = 0, flareTimer = 0;
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var sparkHost = null;
+    var HINTS = [
+      '签筒还在晃，好签沉在底下。',
+      '炭火不语，签自己会说话。',
+      '摇匀一点，今晚的运气也是。',
+      '签落谁家，就吃谁家。'
+    ];
+
+    function emberSplash() {
+      if (reducedMotion) return;
+      if (!sparkHost) {
+        sparkHost = document.createElement('i');
+        sparkHost.className = 'night__sparks';
+        sparkHost.setAttribute('aria-hidden', 'true');
+        if (shake) shake.appendChild(sparkHost);
+      }
+      if (!sparkHost) return;
+      var frag = document.createDocumentFragment();
+      for (var s = 0; s < 13; s++) {
+        var b = document.createElement('b');
+        var a = (-64 - Math.random() * 52) * Math.PI / 180; // 朝上的扇形
+        var r = 52 + Math.random() * 104;
+        b.style.setProperty('--sx', (((Math.random() * 2 - 1) * 128).toFixed(1)) + 'px');
+        b.style.setProperty('--sy', (Math.sin(a) * r).toFixed(1) + 'px');
+        b.style.setProperty('--t', (0.9 + Math.random() * 0.6).toFixed(2) + 's');
+        b.style.setProperty('--d', (Math.random() * 0.18).toFixed(2) + 's');
+        b.style.setProperty('--r', ((Math.random() * 2 - 1) * 40).toFixed(1) + 'deg');
+        frag.appendChild(b);
+      }
+      sparkHost.appendChild(frag);
+      var fired = sparkHost;
+      window.setTimeout(function () { if (fired === sparkHost) sparkHost.innerHTML = ''; }, 1700);
+    }
     btn.addEventListener('click', function () {
       var i;
       do { i = Math.floor(Math.random() * ORDERS.length); } while (i === last && ORDERS.length > 1);
@@ -2084,6 +398,29 @@
         void detail.offsetWidth;
         detail.classList.add('is-pop');
       }
+      // 点过单后收起小菜单，把版面让给处方详情
+      if (plate) plate.classList.add('is-ordered');
+      // 炭火：摇一签，灶膛里的火苗旺一签，并在每次抽签瞬间闪一下旺火
+      orders += 1;
+      if (box) {
+        box.style.setProperty('--fire', Math.min(1, (orders - 1) / 5).toFixed(2));
+        box.classList.add('is-flare');
+        clearTimeout(flareTimer);
+        flareTimer = setTimeout(function () { box.classList.remove('is-flare'); }, 950);
+      }
+      // 签筒晃一晃，抽出一支（签号、签语跟着走）
+      if (tube) {
+        tube.classList.remove('is-shaking');
+        void tube.offsetWidth;
+        tube.classList.add('is-shaking');
+      }
+      if (lot) {
+        lot.hidden = false;
+        lot.textContent = '第 ' + orders + ' 签';
+      }
+      if (hint) hint.textContent = HINTS[(orders - 1) % HINTS.length];
+      if (flames) flames.classList.add('is-lit');
+      emberSplash();
       playCue('wood');
       if (img) {
         img.classList.remove('is-pop');
@@ -2092,24 +429,49 @@
         void img.offsetWidth; // reflow to restart animation
         img.classList.add('is-pop');
       }
-      btn.textContent = '再来一串';
+      btn.textContent = '再摇一签';
     });
   }
 
   /* ---------------------------------------------------------
      9. Counters
   --------------------------------------------------------- */
+  /* ---------------------------------------------------------
+     8. 视口检测（统一入口）
+     不依赖 IntersectionObserver：个别环境/内嵌预览里 IO 回调可能不触发，
+     会让数字停在 0、内容一直不出现。这里用滚动 + 定时兜底，行为可预测。
+  --------------------------------------------------------- */
+  function whenVisible(els, cb) {
+    var pending = els.slice();
+    var timer = 0;
+    function test() {
+      if (!pending.length) return;
+      var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      for (var i = pending.length - 1; i >= 0; i--) {
+        var el = pending[i];
+        var r = el.getBoundingClientRect();
+        if (!r.width && !r.height) continue;
+        if (r.top < vh * 0.92 && r.bottom > vh * 0.02) {
+          pending.splice(i, 1);
+          cb(el);
+        }
+      }
+    }
+    function onScroll() {
+      if (timer) return;
+      timer = window.setTimeout(function () { timer = 0; test(); }, 90);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    test();
+    window.setTimeout(test, 700);
+    return test;
+  }
+
   function initCounters() {
     var counters = $$('.counter');
     if (!counters.length) return;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        animateCounter(entry.target);
-        io.unobserve(entry.target);
-      });
-    }, { threshold: 0.4 });
-    counters.forEach(function (c) { io.observe(c); });
+    whenVisible(counters, animateCounter);
   }
   function animateCounter(el) {
     var target = Number(el.getAttribute('data-target')) || 0;
@@ -2207,6 +569,10 @@
       from.textContent = memory.from || '老街旧灯';
       note.appendChild(from);
     } else {
+      var mine = document.createElement('span');
+      mine.className = 'memory-note__from memory-note__from--mine';
+      mine.textContent = '你点的灯 · 可收起';
+      note.appendChild(mine);
       var remove = document.createElement('button');
       remove.type = 'button';
       remove.className = 'memory-note__remove';
@@ -2326,21 +692,10 @@
   function initReveal() {
     var items = $$('.reveal');
     if (!items.length) return;
-    if (!('IntersectionObserver' in window)) {
-      items.forEach(function (el) { el.classList.add('is-in'); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry, idx) {
-        if (entry.isIntersecting) {
-          var el = entry.target;
-          var delay = Number(el.getAttribute('data-delay') || 0);
-          window.setTimeout(function () { el.classList.add('is-in'); }, delay);
-          io.unobserve(el);
-        }
-      });
-    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-    items.forEach(function (el) { io.observe(el); });
+    whenVisible(items, function (el) {
+      var delay = Number(el.getAttribute('data-delay') || 0);
+      window.setTimeout(function () { el.classList.add('is-in'); }, delay);
+    });
   }
 
   /* ---------------------------------------------------------
@@ -2349,12 +704,7 @@
   function initBars() {
     var rows = $$('.bar__row');
     if (!rows.length) return;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
-      });
-    }, { threshold: 0.5 });
-    rows.forEach(function (r) { io.observe(r); });
+    whenVisible(rows, function (row) { row.classList.add('is-in'); });
   }
 
   /* ---------------------------------------------------------
@@ -2370,6 +720,15 @@
       if (nav) nav.classList.toggle('is-solid', y > 40);
       var tt = $('#toTop');
       if (tt) tt.classList.toggle('is-show', y > 600);
+
+      // 身处长卷时收起浮动工具，避免压住长卷自己的底部轨道与计数
+      var lane = $('#street');
+      if (lane) {
+        var lr = lane.getBoundingClientRect();
+        var inLane = lr.top < window.innerHeight * 0.55 && lr.bottom > window.innerHeight * 0.45;
+        document.body.classList.toggle('is-street', inLane);
+      }
+
       var sp = $('#scrollProgress');
       if (sp) {
         var h = document.documentElement.scrollHeight - window.innerHeight;
@@ -2606,15 +965,7 @@
 
   function revealRail(rail) {
     if (!rail) return;
-    if (!('IntersectionObserver' in window)) { rail.classList.add('is-live'); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        rail.classList.add('is-live');
-        io.disconnect();
-      });
-    }, { threshold: 0.15 });
-    io.observe(rail);
+    whenVisible([rail], function () { rail.classList.add('is-live'); });
   }
 
   function setScentSet(i) {
@@ -2648,6 +999,7 @@
 
   function buildSectionScents() {
     SECTION_SCENTS.forEach(function (cfg, k) {
+      if (cfg.rail === false) return;
       var section = $(cfg.target);
       if (!section) return;
       var rail = document.createElement('div');
@@ -2659,7 +1011,8 @@
       rail.innerHTML =
         '<p class="scent-rail__hint">' + cfg.label + '</p>' +
         '<div class="scent-sets"><div class="scent-set is-active">' + tags + '</div></div>';
-      section.appendChild(rail);
+      var head = section.querySelector('.section__head');
+      (head || section).appendChild(rail);
       revealRail(rail);
     });
     bindScentButtons(document);
@@ -3093,7 +1446,7 @@
     }
     function isInteractive(node) {
       return !!(node && node.closest && node.closest(
-        'a, button, input, textarea, select, label, summary, [role="button"], .stall, .flavor, .timeline__range, .scene-toggle, .nav, .sniff, .lightbox, .memory-tag'
+        'a, button, input, textarea, select, label, summary, [role="button"], .timeline__range, .scene-toggle, .nav, .sniff, .memory-tag'
       ));
     }
     function lanternBehindPoint(x, y) {
@@ -3201,6 +1554,45 @@
   }
 
   /* ---------------------------------------------------------
+     13. Pointer spotlight: cards get a warm light under the cursor
+  --------------------------------------------------------- */  function initSpotlight() {
+    if (window.matchMedia && window.matchMedia('(hover: none)').matches) return;
+    var cards = $$('.data__item');
+    cards.forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+        card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+      });
+      card.addEventListener('pointerleave', function () {
+        card.style.removeProperty('--mx');
+        card.style.removeProperty('--my');
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------
+     14. 人夜提灯：入夜后，一盏暖光跟着光标在整条街上走
+  --------------------------------------------------------- */
+  function initLantern() {
+    var glow = $('#lanternGlow');
+    if (!glow) return;
+    var finePointer = !(window.matchMedia && window.matchMedia('(hover: none)').matches);
+    if (!finePointer) return; // 触屏走 CSS 传统版的中央夜灯
+    var tx = -340, ty = -340, cx = -340, cy = -340, raf = 0;
+    document.addEventListener('pointermove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+      if (!raf) { cx = tx; cy = ty; raf = requestAnimationFrame(tick); }
+    }, { passive: true });
+    function tick() {
+      cx += (tx - cx) * .14; cy += (ty - cy) * .14; // 小滞后，像提着灯笼走路
+      glow.style.setProperty('--lx', cx.toFixed(1) + 'px');
+      glow.style.setProperty('--ly', cy.toFixed(1) + 'px');
+      raf = (Math.abs(tx - cx) > .6 || Math.abs(ty - cy) > .6) ? requestAnimationFrame(tick) : 0;
+    }
+  }
+
+  /* ---------------------------------------------------------
      Init
   --------------------------------------------------------- */
   function init() {
@@ -3209,7 +1601,6 @@
     try { saved = window.localStorage.getItem('shijing-scene'); } catch (e) { saved = null; }
     if (saved === 'night') setScene('night'); else setScene('dawn');
 
-    initLane();
     buildScents();
     buildSectionScents();
     buildTimeline();
@@ -3225,6 +1616,8 @@
     initMenu();
     initClock();
     initSound();
+    initSpotlight();
+    initLantern();
   }
 
   if (document.readyState === 'loading') {
